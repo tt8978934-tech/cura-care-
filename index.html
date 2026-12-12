@@ -633,9 +633,187 @@
     padding: 10px 14px;
     font-size: 0.92rem;
   }
+/* ===== Cura Care Hero — Seamless Full-Bleed Blend ===== */
+.cc-seamless-hero {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #eef6fc 0%, #f8fbfe 52%, #ffffff 100%);
+  display: flex;
+  align-items: center;
 }
-    /* ===== Cura Care Hero Section (بدون الهيدر) ===== */
+
+/* الصورة ممتدة في المساحة وتسيح حوافها من كل الاتجاهات */
 .cc-seamless-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 78%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% 16%;
+  z-index: 1;
+  -webkit-mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 24%, rgba(0, 0, 0, 1) 52%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 88%, rgba(0, 0, 0, 0.4) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 24%, rgba(0, 0, 0, 1) 52%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 88%, rgba(0, 0, 0, 0.4) 100%);
+  mask-composite: intersect;
+}
+
+/* طبقة دمج خفيفة جداً تخلي الكلام واضح والصورة باينة من وراه بنعومة */
+.cc-seamless-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.72) 38%,
+    rgba(255, 255, 255, 0.28) 62%,
+    rgba(255, 255, 255, 0.0) 85%
+  );
+}
+
+.cc-seamless-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 28px 92px;
+}
+
+.cc-seamless-content {
+  max-width: 540px;
+  margin-right: 0;
+  margin-left: auto;
+  text-align: right;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.cc-seamless-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #146388;
+  margin-bottom: 10px;
+}
+
+.cc-seamless-title {
+  font-size: clamp(2rem, 3.7vw, 2.95rem);
+  line-height: 1.2;
+  font-weight: 800;
+  color: #0b2545;
+  margin: 0 0 12px;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
+}
+
+.cc-seamless-title span {
+  color: #1584a8;
+}
+
+.cc-seamless-desc {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #2b435c;
+  margin: 0 0 22px;
+  font-weight: 500;
+}
+
+.cc-seamless-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.cc-seamless-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #29abe2, #0f4c81);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+  box-shadow: 0 10px 22px rgba(15, 76, 129, 0.22);
+}
+
+.cc-seamless-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #0f2c59;
+  border: 1px solid rgba(15, 44, 89, 0.18);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+}
+
+/* بطاقة الإحصائيات الزجاجية */
+.cc-seamless-stats {
+  position: absolute;
+  bottom: 20px;
+  left: 6%;
+  width: min(440px, 52%);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 28px rgba(15, 44, 89, 0.14);
+}
+
+.cc-seamless-stat {
+  text-align: center;
+  padding: 2px 6px;
+}
+
+.cc-seamless-stat:not(:last-child) {
+  border-left: 1px solid rgba(15, 44, 89, 0.14);
+}
+
+.cc-seamless-stat-num {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0b2545;
+  line-height: 1.2;
+}
+
+.cc-seamless-stat-lbl {
+  font-size: 0.76rem;
+  color: #475569;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .cc-seamless-hero {
+    min-height: auto;
+    flex-direction: column;
+    background: linear-gradient(180deg, #eef6fc 0%, #ffffff 65%);
+  }
+  .cc-seamless-img {
     position: relative;
     width: 100%;
     height: 250px;
