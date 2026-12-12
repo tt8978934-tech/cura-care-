@@ -633,231 +633,178 @@
     padding: 10px 14px;
     font-size: 0.92rem;
   }
-/* ===== Cura Care Hero — Seamless Full-Bleed Blend ===== */
-.cc-seamless-hero {
+.cc-hero {
   position: relative;
   width: 100%;
-  min-height: 540px;
+  min-height: 480px;
+  background: #ffffff;
   overflow: hidden;
-  background: linear-gradient(120deg, #eef6fc 0%, #f8fbfe 52%, #ffffff 100%);
   display: flex;
   align-items: center;
 }
 
-/* الصورة ممتدة في المساحة وتسيح حوافها من كل الاتجاهات */
-.cc-seamless-img {
+.cc-hero img.cc-bg {
   position: absolute;
   top: 0;
   left: 0;
-  width: 78%;
+  width: 68%;
   height: 100%;
   object-fit: cover;
-  object-position: 38% 16%;
+  object-position: center 15%;
   z-index: 1;
-  -webkit-mask-image:
-    linear-gradient(to left, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 24%, rgba(0, 0, 0, 1) 52%),
-    linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 88%, rgba(0, 0, 0, 0.4) 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to left, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 24%, rgba(0, 0, 0, 1) 52%),
-    linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 88%, rgba(0, 0, 0, 0.4) 100%);
-  mask-composite: intersect;
 }
 
-/* طبقة دمج خفيفة جداً تخلي الكلام واضح والصورة باينة من وراه بنعومة */
-.cc-seamless-wash {
+.cc-hero .cc-fade {
   position: absolute;
   inset: 0;
   z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    270deg,
-    rgba(255, 255, 255, 0.86) 0%,
-    rgba(255, 255, 255, 0.72) 38%,
-    rgba(255, 255, 255, 0.28) 62%,
-    rgba(255, 255, 255, 0.0) 85%
-  );
+  background: linear-gradient(270deg, #ffffff 0%, #ffffff 36%, rgba(255, 255, 255, 0.9) 52%, rgba(255, 255, 255, 0) 78%);
 }
 
-.cc-seamless-inner {
+.cc-hero .cc-inner {
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 44px 28px 92px;
+  padding: 36px 24px 80px;
 }
 
-.cc-seamless-content {
-  max-width: 540px;
+.cc-hero .cc-box {
+  max-width: 500px;
   margin-right: 0;
   margin-left: auto;
   text-align: right;
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.42);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
 }
 
-.cc-seamless-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.92rem;
+.cc-hero .cc-tag {
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #146388;
+  color: #16658a;
   margin-bottom: 10px;
 }
 
-.cc-seamless-title {
-  font-size: clamp(2rem, 3.7vw, 2.95rem);
-  line-height: 1.2;
+.cc-hero h1 {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  line-height: 1.22;
   font-weight: 800;
   color: #0b2545;
   margin: 0 0 12px;
-  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
 }
 
-.cc-seamless-title span {
-  color: #1584a8;
+.cc-hero h1 span {
+  color: #168aad;
 }
 
-.cc-seamless-desc {
-  font-size: 1rem;
+.cc-hero p {
+  font-size: 0.98rem;
   line-height: 1.65;
-  color: #2b435c;
+  color: #36506b;
   margin: 0 0 22px;
-  font-weight: 500;
 }
 
-.cc-seamless-actions {
+.cc-hero .cc-btns {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  align-items: center;
 }
 
-.cc-seamless-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
+.cc-hero .cc-b1 {
+  padding: 11px 22px;
   border-radius: 999px;
   background: linear-gradient(135deg, #29abe2, #0f4c81);
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.96rem;
   text-decoration: none;
-  box-shadow: 0 10px 22px rgba(15, 76, 129, 0.22);
 }
 
-.cc-seamless-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 22px;
+.cc-hero .cc-b2 {
+  padding: 10px 20px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.84);
+  background: #ffffff;
   color: #0f2c59;
-  border: 1px solid rgba(15, 44, 89, 0.18);
+  border: 1px solid #cbd5e1;
   font-weight: 700;
-  font-size: 0.95rem;
   text-decoration: none;
-  backdrop-filter: blur(6px);
 }
 
-/* بطاقة الإحصائيات الزجاجية */
-.cc-seamless-stats {
+.cc-hero .cc-stats {
   position: absolute;
-  bottom: 20px;
+  bottom: 16px;
   left: 6%;
-  width: min(440px, 52%);
+  width: min(430px, 50%);
   z-index: 4;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 12px 28px rgba(15, 44, 89, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(15, 44, 89, 0.12);
 }
 
-.cc-seamless-stat {
+.cc-hero .cc-stats > div {
   text-align: center;
   padding: 2px 6px;
 }
 
-.cc-seamless-stat:not(:last-child) {
+.cc-hero .cc-stats > div:not(:last-child) {
   border-left: 1px solid rgba(15, 44, 89, 0.14);
 }
 
-.cc-seamless-stat-num {
-  font-size: 1.18rem;
+.cc-hero .cc-stats strong {
+  display: block;
+  font-size: 1.15rem;
   font-weight: 800;
   color: #0b2545;
-  line-height: 1.2;
 }
 
-.cc-seamless-stat-lbl {
-  font-size: 0.76rem;
+.cc-hero .cc-stats small {
+  font-size: 0.75rem;
   color: #475569;
-  margin-top: 2px;
 }
 
 @media (max-width: 900px) {
-  .cc-seamless-hero {
+  .cc-hero {
     min-height: auto;
     flex-direction: column;
-    background: linear-gradient(180deg, #eef6fc 0%, #ffffff 65%);
   }
-  .cc-seamless-img {
+
+  .cc-hero img.cc-bg {
     position: relative;
     width: 100%;
-    height: 250px;
-    object-position: center 18%;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+    height: 240px;
   }
 
-  .cc-seamless-wash {
-    display: none;
+  .cc-hero .cc-fade {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 240px;
+    bottom: auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, #ffffff 100%);
   }
 
-  .cc-seamless-inner {
-    padding: 8px 16px 14px;
+  .cc-hero .cc-inner {
+    padding: 14px 16px 12px;
   }
 
-  .cc-seamless-content {
+  .cc-hero .cc-box {
     max-width: 100%;
     text-align: center;
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(6px);
   }
 
-  .cc-seamless-actions {
+  .cc-hero .cc-btns {
     justify-content: center;
   }
 
-  .cc-seamless-stats {
+  .cc-hero .cc-stats {
     position: relative;
     left: auto;
     bottom: auto;
-    width: calc(100% - 32px);
-    margin: 4px auto 22px;
+    width: calc(100% - 28px);
+    margin: 6px auto 20px;
     padding: 10px 6px;
-    background: rgba(255, 255, 255, 0.85);
-  }
-
-  .cc-seamless-stat-num {
-    font-size: 1.05rem;
-  }
-
-  .cc-seamless-stat-lbl {
-    font-size: 0.72rem;
   }
 }
   </style>
@@ -888,45 +835,26 @@
     </div>
   </header>
 
-  <section class="cc-seamless-hero" id="curacare-hero">
-  <img
-    src="hero-team.jpg"
-    alt="فريق Cura Care للرعاية الطبية والتمريضية المنزلية"
-    class="cc-seamless-img"
-  />
-  <div class="cc-seamless-wash" aria-hidden="true"></div>
+  <section class="cc-hero" id="hero">
+  <img src="hero-team.jpg" alt="فريق Cura Care" class="cc-bg" />
+  <div class="cc-fade"></div>
 
-  <div class="cc-seamless-inner">
-    <div class="cc-seamless-content">
-      <div class="cc-seamless-tag">✦ رعاية طبية وتمريضية متكاملة في منزلك</div>
-      <h1 class="cc-seamless-title">
-        رعاية تلامس القلوب..<br />
-        <span>وخبرة تطمئن العقول</span>
-      </h1>
-      <p class="cc-seamless-desc">
-        تمريض منزلي، زيارات أطباء، أشعة وتحاليل، أجهزة طبية وسيارات إسعاف
-      </p>
-      <div class="cc-seamless-actions">
-        <a href="#contact" class="cc-seamless-btn-primary">اطلب خدمة الآن ←</a>
-        <a href="#services" class="cc-seamless-btn-secondary">▶ شاهد كيف نعمل</a>
+  <div class="cc-inner">
+    <div class="cc-box">
+      <div class="cc-tag">✦ رعاية طبية وتمريضية متكاملة في منزلك</div>
+      <h1>رعاية تلامس القلوب..<br /><span>وخبرة تطمئن العقول</span></h1>
+      <p>تمريض منزلي، زيارات أطباء، أشعة وتحاليل، أجهزة طبية وسيارات إسعاف</p>
+      <div class="cc-btns">
+        <a href="#contact" class="cc-b1">اطلب خدمة الآن ←</a>
+        <a href="#services" class="cc-b2">▶ شاهد كيف نعمل</a>
       </div>
     </div>
   </div>
-</section>
 
-  <div class="cc-seamless-stats" aria-label="إحصائيات Cura Care">
-    <div class="cc-seamless-stat">
-      <div class="cc-seamless-stat-num">98%</div>
-      <div class="cc-seamless-stat-lbl">رضا العملاء</div>
-    </div>
-    <div class="cc-seamless-stat">
-      <div class="cc-seamless-stat-num">+5000</div>
-      <div class="cc-seamless-stat-lbl">مريض مرتاح</div>
-    </div>
-    <div class="cc-seamless-stat">
-      <div class="cc-seamless-stat-num">24/7</div>
-      <div class="cc-seamless-stat-lbl">خدمة متواصلة</div>
-    </div>
+  <div class="cc-stats">
+    <div><strong>98%</strong><small>رضا العملاء</small></div>
+    <div><strong>+5000</strong><small>مريض مرتاح</small></div>
+    <div><strong>24/7</strong><small>خدمة متواصلة</small></div>
   </div>
 </section>
   <section class="hero">
