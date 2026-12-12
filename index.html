@@ -534,6 +534,29 @@
   }
 }
     ضع/* قائمة هيدر أنيقة ومتوازنة للموبايل والكمبيوتر */
+/* زر القائمة المنسدلة (مخفي على الكمبيوتر ويظهر على الموبايل) */
+.menu-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: rgba(40, 169, 224, 0.12);
+  color: var(--navy, #0f2c59);
+  border: 1px solid rgba(40, 169, 224, 0.35);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.menu-toggle-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+  color: #ffffff;
+  border-color: transparent;
+}
+
 @media (max-width: 768px) {
   header .nav-wrap {
     display: flex;
@@ -564,29 +587,34 @@
     line-height: 1.2;
   }
 
-  header nav {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 6px;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+  .menu-toggle-btn {
+    display: inline-flex;
   }
 
-  header nav::-webkit-scrollbar {
+  header nav {
     display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 16px;
+    padding: 10px;
+    margin-top: 8px;
+    gap: 8px;
+    box-shadow: 0 12px 28px rgba(15, 44, 89, 0.10);
+  }
+
+  header nav.open {
+    display: flex;
+    animation: navSoftIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   header nav a,
   .nav-pill-btn {
-    white-space: nowrap;
-    flex-shrink: 0;
-    font-size: 0.78rem;
-    padding: 5px 10px;
-    border-radius: 999px;
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.92rem;
   }
 }
   </style>
