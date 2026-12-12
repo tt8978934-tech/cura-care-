@@ -785,20 +785,36 @@
     </div>
   </footer>
 <script>
-  const menuBtn = document.getElementById('menuToggleBtn');
-  const mainNav = document.getElementById('mainNav');
-  if (menuBtn && mainNav) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', isOpen);
-    });
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
+    const menuBtn = document.getElementById('menuToggleBtn');
+    const mainNav = document.getElementById('mainNav');
+
+    function closeMobileMenu() {
+      if (!menuBtn || !mainNav) return;
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (menuBtn && mainNav) {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mainNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
       });
-    });
-  }
-</script>
+
+      mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          closeMobileMenu();
+        });
+      });
+
+      let lastScrollY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        if (Math.abs(window.scrollY - lastScrollY) > 10 && mainNav.classList.contains('open')) {
+          closeMobileMenu();
+        }
+        lastScrollY = window.scrollY;
+      }, { passive: true });
+    }
+  </script>
 </body>
 </html>
