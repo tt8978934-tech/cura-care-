@@ -477,6 +477,62 @@
     transition: none !important;
   }
 }
+    ضع/* قائمة هيدر أنيقة ومتوازنة للموبايل والكمبيوتر */
+@media (max-width: 768px) {
+  header .nav-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  header .brand {
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  header .brand img {
+    height: 36px !important;
+  }
+
+  header .brand-title {
+    font-size: 1.05rem;
+    line-height: 1.15;
+  }
+
+  header .brand-sub {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  header nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header nav a,
+  .nav-pill-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+}
   </style>
 </head>
 <body>
