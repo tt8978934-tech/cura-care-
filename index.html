@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>كيورا كير | Cura Care </title>
+  <title>كيورا كير | Cura Care - رعاية صحية وتمريض منزلي متكامل</title>
+  <meta name="description" content="شركة كيورا كير (Cura Care) للتمريض المنزلي والرعاية الصحية المتكاملة: رعاية كبار السن، تمريض ما بعد العمليات، مستلزمات طبية، وأطباء وتحاليل بالمنزل." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -12,14 +13,14 @@
       --navy: #0f2c59;
       --sky: #28a9e0;
       --sky-dark: #1989ba;
+      --teal: #14b8a6;
       --bg: #f6f9fc;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #5b6b82;
       --border: #e2e8f0;
     }
-.brand-dark { color: var(--navy); }
-.brand-light { color: var(--sky); }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -35,11 +36,15 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.75;
+      overflow-x: hidden;
     }
+
+    .brand-dark { color: var(--navy); }
+    .brand-light { color: var(--sky); }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -51,7 +56,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
 
     .nav-wrap {
@@ -70,20 +75,8 @@
       text-decoration: none;
     }
 
-    .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--navy), var(--sky));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-    }
-
     .brand-title {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--navy);
       line-height: 1.2;
@@ -98,52 +91,103 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    nav a:hover {
+    /* أزرار قائمة الهيدر بحركة ناعمة */
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(40, 169, 224, 0.08);
       color: var(--sky-dark);
+      border: 1px solid rgba(40, 169, 224, 0.25);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.28s ease,
+                  color 0.28s ease,
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
     }
 
+    .nav-pill-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transition: right 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .nav-pill-btn:hover {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(20, 184, 166, 0.25);
+    }
+
+    .nav-pill-btn:hover::after {
+      right: 140%;
+    }
+
+    .menu-toggle-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(40, 169, 224, 0.12);
+      color: var(--navy);
+      border: 1px solid rgba(40, 169, 224, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .menu-toggle-btn:hover {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
+      padding: 12px 24px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 15px;
       text-decoration: none;
-      transition: 0.2s ease;
+      transition: all 0.25s ease;
       cursor: pointer;
       border: none;
     }
 
-    .btn-primary {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #091d3c;
-    }
-
     .btn-sky {
-      background: var(--sky);
+      background: linear-gradient(135deg, var(--sky), var(--teal));
       color: #fff;
+      box-shadow: 0 8px 20px rgba(40, 169, 224, 0.25);
     }
 
     .btn-sky:hover {
-      background: var(--sky-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(20, 184, 166, 0.32);
     }
 
     .btn-outline {
@@ -157,112 +201,229 @@
       color: #fff;
     }
 
-    /* Hero */
-    .hero {
-      padding: 64px 0;
-      background: linear-gradient(180deg, #ffffff 0%, #eef6fc 100%);
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(20, 184, 166, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+    }
+
+    .pulse-btn {
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    /* Hero Section */
+    .cc-hero {
+      position: relative;
+      width: 100%;
+      min-height: 500px;
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 36px;
-      align-items: center;
+    .cc-hero img.cc-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 65%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      z-index: 1;
     }
 
-    .pill {
+    .cc-hero .cc-fade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(270deg, #ffffff 0%, #ffffff 38%, rgba(255, 255, 255, 0.92) 52%, rgba(255, 255, 255, 0) 78%);
+    }
+
+    .cc-hero .cc-inner {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 44px 20px 84px;
+    }
+
+    .cc-hero .cc-box {
+      max-width: 520px;
+      margin-right: 0;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .cc-hero .cc-tag {
       display: inline-block;
-      background: rgba(40, 169, 224, 0.14);
-      color: var(--sky-dark);
+      background: rgba(20, 184, 166, 0.12);
+      color: #0f766e;
+      font-size: 0.9rem;
       font-weight: 700;
-      font-size: 14px;
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-size: clamp(28px, 4vw, 42px);
+    .cc-hero h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      line-height: 1.25;
+      font-weight: 800;
       color: var(--navy);
-      line-height: 1.3;
-      margin-bottom: 16px;
+      margin: 0 0 14px;
     }
 
-    .hero h1 span {
+    .cc-hero h1 span {
       color: var(--sky-dark);
     }
 
-    .hero p {
+    .cc-hero p {
+      font-size: 1.02rem;
+      line-height: 1.7;
       color: var(--muted);
-      font-size: 17px;
-      margin-bottom: 24px;
+      margin: 0 0 24px;
     }
 
-    .hero-actions {
+    .cc-hero .cc-btns {
       display: flex;
-      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      gap: 12px;
     }
 
-    .hero-note {
-      font-size: 14px;
+    .cc-hero .cc-b1 {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #29abe2, #0f4c81);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cc-hero .cc-b1:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 76, 129, 0.25);
+    }
+
+    .cc-hero .cc-b2 {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .cc-hero .cc-b2:hover {
+      border-color: var(--sky);
+      color: var(--sky-dark);
+    }
+
+    .cc-hero .cc-stats {
+      position: absolute;
+      bottom: 20px;
+      left: 6%;
+      width: min(440px, 48%);
+      z-index: 4;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 28px rgba(15, 44, 89, 0.12);
+    }
+
+    .cc-hero .cc-stats > div {
+      text-align: center;
+      padding: 2px 6px;
+    }
+
+    .cc-hero .cc-stats > div:not(:last-child) {
+      border-left: 1px solid rgba(15, 44, 89, 0.12);
+    }
+
+    .cc-hero .cc-stats strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .cc-hero .cc-stats small {
+      font-size: 0.78rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    .hero-card {
+    /* Quick Contact Strip */
+    .hotline-bar {
       background: var(--navy);
       color: #fff;
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 14px 35px rgba(15, 44, 89, 0.16);
+      padding: 24px 0;
     }
 
-    .hero-card h2 {
-      font-size: 21px;
-      margin-bottom: 10px;
+    .hotline-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hotline-info h2 {
+      font-size: 20px;
       color: #7dd3fc;
+      margin-bottom: 4px;
     }
 
-    .hero-card p {
+    .hotline-info p {
+      font-size: 14px;
       color: #e2e8f0;
-      font-size: 15px;
-      margin-bottom: 18px;
     }
 
     .phone-list {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .phone-item {
-      display: flex;
-      justify-content: space-between;
+      display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 12px 14px;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 18px;
       border-radius: 12px;
       color: #fff;
       text-decoration: none;
       font-weight: 700;
       direction: ltr;
+      transition: all 0.25s ease;
     }
 
     .phone-item:hover {
-      background: rgba(255, 255, 255, 0.15);
+      background: var(--sky);
+      border-color: var(--sky);
+      transform: translateY(-2px);
     }
 
     /* Sections */
     section {
-      padding: 60px 0;
+      padding: 64px 0;
     }
 
     .section-header {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 40px;
+      margin: 0 auto 42px;
     }
 
     .section-header h2 {
@@ -279,21 +440,30 @@
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 24px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      gap: 24px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 18px rgba(15, 44, 89, 0.04);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(15, 44, 89, 0.04);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(15, 44, 89, 0.09);
+      border-color: rgba(40, 169, 224, 0.4);
     }
 
     .card-tag {
@@ -302,9 +472,9 @@
       font-weight: 700;
       color: var(--sky-dark);
       background: #e8f6fd;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .card h3 {
@@ -321,23 +491,32 @@
     .ecosystem-box {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
+      border-radius: 22px;
+      padding: 36px;
+      box-shadow: 0 8px 24px rgba(15, 44, 89, 0.04);
     }
 
     .eco-list {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 24px;
+      gap: 18px;
+      margin-top: 26px;
     }
 
     .eco-item {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 20px 16px;
       text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .eco-item:hover {
+      background: #ffffff;
+      border-color: var(--teal);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(20, 184, 166, 0.12);
     }
 
     .eco-item strong {
@@ -356,9 +535,10 @@
     .cta-box {
       background: linear-gradient(135deg, var(--navy), #163d78);
       color: #fff;
-      border-radius: 22px;
-      padding: 40px 28px;
+      border-radius: 24px;
+      padding: 44px 28px;
       text-align: center;
+      box-shadow: 0 18px 38px rgba(15, 44, 89, 0.18);
     }
 
     .cta-box h2 {
@@ -369,14 +549,21 @@
     .cta-box p {
       color: #dbeafe;
       max-width: 650px;
-      margin: 0 auto 24px;
+      margin: 0 auto 26px;
     }
 
     .cta-actions {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
+    }
+
+    .disclaimer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 28px;
     }
 
     footer {
@@ -387,431 +574,119 @@
       font-size: 14px;
     }
 
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Design */
     @media (max-width: 900px) {
-      .hero-grid,
       .grid-3,
       .grid-2,
       .eco-list {
         grid-template-columns: 1fr;
       }
+
+      .cc-hero {
+        min-height: auto;
+        flex-direction: column;
+      }
+
+      .cc-hero img.cc-bg {
+        position: relative;
+        width: 100%;
+        height: 260px;
+      }
+
+      .cc-hero .cc-fade {
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 260px;
+        bottom: auto;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, #ffffff 100%);
+      }
+
+      .cc-hero .cc-inner {
+        padding: 16px 16px 12px;
+      }
+
+      .cc-hero .cc-box {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .cc-hero .cc-btns {
+        justify-content: center;
+      }
+
+      .cc-hero .cc-stats {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: calc(100% - 32px);
+        margin: 12px auto 24px;
+        padding: 12px 8px;
+      }
+
+      .hotline-wrap {
+        justify-content: center;
+        text-align: center;
+      }
     }
-    /* أزرار قائمة الهيدر بحركة ناعمة */
-.nav-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 15px;
-  border-radius: 999px;
-  background: rgba(40, 169, 224, 0.10);
-  color: var(--sky-dark, #1989ba);
-  border: 1px solid rgba(40, 169, 224, 0.28);
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.28s ease,
-              color 0.28s ease,
-              box-shadow 0.28s ease,
-              border-color 0.28s ease;
-}
 
-/* لمعة خفيفة ناعمة تمر عند الوقوف بالماوس */
-.nav-pill-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: -120%;
-  width: 70%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transition: right 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
+    @media (max-width: 768px) {
+      header .nav-wrap {
+        min-height: 66px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
 
-.nav-pill-btn:hover {
-  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
-  color: #ffffff;
-  border-color: transparent;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(20, 184, 166, 0.25);
-}
+      header .brand img {
+        height: 54px !important;
+      }
 
-.nav-pill-btn:hover::after {
-  right: 140%;
-}
+      .menu-toggle-btn {
+        display: inline-flex;
+      }
 
-.nav-pill-btn:active {
-  transform: translateY(0) scale(0.98);
-}
+      header nav {
+        display: none !important;
+        flex-direction: column;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 12px;
+        margin-top: 8px;
+        gap: 8px;
+        box-shadow: 0 12px 28px rgba(15, 44, 89, 0.10);
+      }
 
-/* حركة دخول ناعمة للروابط مع تحميل الصفحة */
-@keyframes navSoftIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+      header nav.open {
+        display: flex !important;
+      }
 
-.nav-stagger {
-  opacity: 0;
-  animation: navSoftIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.nav-stagger:nth-child(1) { animation-delay: 0.06s; }
-.nav-stagger:nth-child(2) { animation-delay: 0.14s; }
-.nav-stagger:nth-child(3) { animation-delay: 0.22s; }
-.nav-stagger:nth-child(4) { animation-delay: 0.30s; }
-
-/* احترام تفضيل تقليل الحركة في النظام */
-@media (prefers-reduced-motion: reduce) {
-  .nav-pill-btn,
-  .nav-pill-btn::after,
-  .nav-stagger {
-    animation: none !important;
-    opacity: 1 !important;
-    transition: none !important;
-  }
-}
-    /* قائمة هيدر أنيقة ومتوازنة للموبايل والكمبيوتر */
-.menu-toggle-btn {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  background: rgba(40, 169, 224, 0.12);
-  color: var(--navy, #0f2c59);
-  border: 1px solid rgba(40, 169, 224, 0.35);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.menu-toggle-btn:hover {
-  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-@media (max-width: 768px) {
-  header .nav-wrap {
-    flex-wrap: wrap;
-    min-height: 64px;
-    gap: 8px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  header .brand {
-    gap: 8px;
-  }
-
- header .brand img {
-    height: 70px !important;
-    width: auto !important;
-    object-fit: contain !important;
-  }
-
-  header .brand-title {
-    font-size: 1.05rem;
-    line-height: 1.15;
-  }
-
-  header .brand-sub {
-    font-size: 0.72rem;
-    line-height: 1.2;
-  }
-
-  .menu-toggle-btn {
-    display: inline-flex;
-  }
-
-  header nav {
-    display: none !important;
-    flex-direction: column;
-    width: 100%;
-    background: #ffffff;
-    border: 1px solid var(--border, #e2e8f0);
-    border-radius: 16px;
-    padding: 10px;
-    margin-top: 8px;
-    gap: 8px;
-    box-shadow: 0 12px 28px rgba(15, 44, 89, 0.10);
-  }
-
-  header nav.open {
-    display: flex !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  header nav a,
-  .nav-pill-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 10px 14px;
-    font-size: 0.92rem;
-  }
-}
-
-    /* قائمة هيدر أنيقة ومتوازنة للموبايل والكمبيوتر */
-/* زر القائمة المنسدلة (مخفي على الكمبيوتر ويظهر على الموبايل) */
-.menu-toggle-btn {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  background: rgba(40, 169, 224, 0.12);
-  color: var(--navy, #0f2c59);
-  border: 1px solid rgba(40, 169, 224, 0.35);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.menu-toggle-btn:hover {
-  background: linear-gradient(135deg, #0ea5e9, #14b8a6);
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.menu-toggle-btn {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  background: rgba(40, 169, 224, 0.12);
-  color: var(--navy, #0f2c59);
-  border: 1px solid rgba(40, 169, 224, 0.35);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-@media (max-width: 768px) {
-  .menu-toggle-btn {
-    display: inline-flex;
-  }
-
-  header nav {
-    display: none !important;
-    flex-direction: column;
-    width: 100%;
-    background: #ffffff;
-    border: 1px solid var(--border, #e2e8f0);
-    border-radius: 16px;
-    padding: 10px;
-    margin-top: 8px;
-    gap: 8px;
-    box-shadow: 0 12px 28px rgba(15, 44, 89, 0.10);
-  }
-
-  header nav.open {
-    display: flex !important;
-    animation: navSoftIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  header nav a,
-  .nav-pill-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 10px 14px;
-    font-size: 0.92rem;
-  }
-.cc-hero {
-  position: relative;
-  width: 100%;
-  min-height: 480px;
-  background: #ffffff;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-}
-
-.cc-hero img.cc-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 68%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  z-index: 1;
-}
-
-.cc-hero .cc-fade {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(270deg, #ffffff 0%, #ffffff 36%, rgba(255, 255, 255, 0.9) 52%, rgba(255, 255, 255, 0) 78%);
-}
-
-.cc-hero .cc-inner {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 36px 24px 80px;
-}
-
-.cc-hero .cc-box {
-  max-width: 500px;
-  margin-right: 0;
-  margin-left: auto;
-  text-align: right;
-}
-
-.cc-hero .cc-tag {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #16658a;
-  margin-bottom: 10px;
-}
-
-.cc-hero h1 {
-  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
-  line-height: 1.22;
-  font-weight: 800;
-  color: #0b2545;
-  margin: 0 0 12px;
-}
-
-.cc-hero h1 span {
-  color: #168aad;
-}
-
-.cc-hero p {
-  font-size: 0.98rem;
-  line-height: 1.65;
-  color: #36506b;
-  margin: 0 0 22px;
-}
-
-.cc-hero .cc-btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.cc-hero .cc-b1 {
-  padding: 11px 22px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #29abe2, #0f4c81);
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.cc-hero .cc-b2 {
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #0f2c59;
-  border: 1px solid #cbd5e1;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.cc-hero .cc-stats {
-  position: absolute;
-  bottom: 16px;
-  left: 6%;
-  width: min(430px, 50%);
-  z-index: 4;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 11px 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 10px 24px rgba(15, 44, 89, 0.12);
-}
-
-.cc-hero .cc-stats > div {
-  text-align: center;
-  padding: 2px 6px;
-}
-
-.cc-hero .cc-stats > div:not(:last-child) {
-  border-left: 1px solid rgba(15, 44, 89, 0.14);
-}
-
-.cc-hero .cc-stats strong {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #0b2545;
-}
-
-.cc-hero .cc-stats small {
-  font-size: 0.75rem;
-  color: #475569;
-}
-
-@media (max-width: 900px) {
-  .cc-hero {
-    min-height: auto;
-    flex-direction: column;
-  }
-
-  .cc-hero img.cc-bg {
-    position: relative;
-    width: 100%;
-    height: 240px;
-  }
-
-  .cc-hero .cc-fade {
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 240px;
-    bottom: auto;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, #ffffff 100%);
-  }
-
-  .cc-hero .cc-inner {
-    padding: 14px 16px 12px;
-  }
-
-  .cc-hero .cc-box {
-    max-width: 100%;
-    text-align: center;
-  }
-
-  .cc-hero .cc-btns {
-    justify-content: center;
-  }
-
-  .cc-hero .cc-stats {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    width: calc(100% - 28px);
-    margin: 6px auto 20px;
-    padding: 10px 6px;
-  }
-}
+      header nav a,
+      .nav-pill-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 14px;
+      }
+    }
   </style>
 </head>
 <body>
 
- <header>
+  <header>
     <div class="container nav-wrap">
       <a href="#" class="brand">
         <img src="logo.png.jpg" alt="Cura Care Logo" style="height: 62px; width: auto; object-fit: contain;" />
@@ -827,89 +702,68 @@
       </button>
 
       <nav id="mainNav">
-        <a href="#services" class="nav-pill-btn nav-stagger">خدماتنا</a>
-        <a href="#ecosystem" class="nav-pill-btn nav-stagger">منظومة الدعم</a>
-        <a href="#why-us" class="nav-pill-btn nav-stagger">لماذا نحن</a>
-        <a href="#contact" class="nav-pill-btn nav-stagger">تواصل معنا</a>
+        <a href="#services" class="nav-pill-btn">خدماتنا</a>
+        <a href="#ecosystem" class="nav-pill-btn">منظومة الدعم</a>
+        <a href="#why-us" class="nav-pill-btn">لماذا نحن</a>
+        <a href="#contact" class="nav-pill-btn">تواصل معنا</a>
       </nav>
     </div>
   </header>
 
   <section class="cc-hero" id="hero">
-  <img src="hero-team.jpg" alt="فريق Cura Care" class="cc-bg" />
-  <div class="cc-fade"></div>
+    <img src="hero-team.jpg" alt="فريق Cura Care" class="cc-bg" />
+    <div class="cc-fade"></div>
 
-  <div class="cc-inner">
-    <div class="cc-box">
-      <div class="cc-tag">✦ رعاية طبية وتمريضية متكاملة في منزلك</div>
-      <h1>رعاية تلامس القلوب..<br /><span>وخبرة تطمئن العقول</span></h1>
-      <p>تمريض منزلي، زيارات أطباء، أشعة وتحاليل، أجهزة طبية وسيارات إسعاف</p>
-      <div class="cc-btns">
-        <a href="#contact" class="cc-b1">اطلب خدمة الآن ←</a>
-        <a href="#services" class="cc-b2">▶ شاهد كيف نعمل</a>
+    <div class="cc-inner">
+      <div class="cc-box">
+        <div class="cc-tag">✦ رعاية طبية وتمريضية متكاملة في منزلك (24/7)</div>
+        <h1>رعاية تلامس القلوب..<br /><span>وخبرة تطمئن العقول</span></h1>
+        <p>في <strong>Cura Care</strong> ندرس حالة المريض بدقة لنصمم خطة رعاية منزلية مخصصة، ونرشح كادراً تمريضياً مؤهلاً مع زيارات أطباء، أشعة وتحاليل، أجهزة طبية وسيارات إسعاف.</p>
+        <div class="cc-btns">
+          <a href="https://wa.me/201007467645" target="_blank" rel="noopener" class="cc-b1 pulse-btn">تواصل عبر واتساب الآن ←</a>
+          <a href="#services" class="cc-b2">استعراض الخدمات</a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="cc-stats">
-    <div><strong>98%</strong><small>رضا العملاء</small></div>
-    <div><strong>+5000</strong><small>مريض مرتاح</small></div>
-    <div><strong>24/7</strong><small>خدمة متواصلة</small></div>
-  </div>
-</section>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="pill">خدمة عملاء ومتابعة مستمرة على مدار 24 ساعة</span>
-        <h1>رعاية تمريضية وطبية <span>داخل منزلك</span> بدقة واطمئنان</h1>
-        <p>
-          في <strong>Cura Care</strong> نبدأ بدراسة دقيقة لتاريخ المريض وحالته لنصمم خطة رعاية منزلية مخصصة، ونرشح كادراً تمريضياً مؤهلاً يتميز بالخبرة والمرونة وحسن التعامل الإنساني.
-        </p>
-        <div class="hero-actions">
-          <a href="https://wa.me/201007467645" target="_blank" rel="noopener" class="btn btn-sky">تواصل عبر واتساب</a>
-          <a href="tel:01124200986" class="btn btn-outline">اتصال مباشر</a>
-        </div>
-        <p class="hero-note">
-          ملاحظة: المحتوى تعريفي وتنظيمي لخدمات الرعاية المنزلية ولا يُعد بديلاً عن التشخيص الطبي المباشر.
-        </p>
-      </div>
-
-      <div class="hero-card">
-        <h2>خط ساخن وحجز فوري</h2>
-        <p>استجابة سريعة لأي استفسار أو طلب رعاية منزلية لراحة المريض واطمئنان أسرته.</p>
-        <div class="phone-list">
-          <a href="tel:01007467645" class="phone-item">
-            <span>اتصال / واتساب</span>
-            <span>01007467645</span>
-          </a>
-          <a href="tel:01124200986" class="phone-item">
-            <span>اتصال / واتساب</span>
-            <span>01124200986</span>
-          </a>
-        </div>
-        <a href="#services" class="btn btn-sky" style="width: 100%;">استعراض الخدمات</a>
-      </div>
+    <div class="cc-stats">
+      <div><strong>98%</strong><small>رضا العملاء</small></div>
+      <div><strong>+5000</strong><small>مريض مرتاح</small></div>
+      <div><strong>24/7</strong><small>خدمة متواصلة</small></div>
     </div>
   </section>
 
+  <div class="hotline-bar">
+    <div class="container hotline-wrap">
+      <div class="hotline-info">
+        <h2>خط ساخن وحجز فوري على مدار الساعة</h2>
+        <p>استجابة سريعة لأي استفسار أو طلب رعاية منزلية لراحة المريض واطمئنان أسرته.</p>
+      </div>
+      <div class="phone-list">
+        <a href="tel:01007467645" class="phone-item">📞 01007467645</a>
+        <a href="tel:01124200986" class="phone-item">📞 01124200986</a>
+      </div>
+    </div>
+  </div>
+
   <section id="services">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2>خدماتنا الأساسية</h2>
         <p>نقدم رعاية متكاملة داخل المنزل وفق طبيعة كل حالة ومتطلبات الأسرة.</p>
       </div>
       <div class="grid-3">
-        <div class="card">
+        <div class="card reveal">
           <span class="card-tag">تقييم وتخطيط</span>
           <h3>خطة رعاية منزلية بدقة</h3>
           <p>نحرص على جمع بيانات المريض وتحليلها بعناية وفق طبيعة حالته وتاريخه المرضي لبناء خطة رعاية مناسبة لاحتياجاته.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <span class="card-tag">كادر مؤهل</span>
           <h3>تمريض منزلي ورعاية متخصصة</h3>
           <p>نرشح أفضل ممرض أو ممرضة من فريقنا المؤهل بخبرات عملية ومرونة عالية وحسن تعامل إنساني داخل المنزل.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <span class="card-tag">تجهيز كامل</span>
           <h3>توفير الأجهزة والمستلزمات الطبية</h3>
           <p>نؤمّن الأجهزة والأدوات والمستلزمات الطبية المطلوبة داخل المنزل لتلبية احتياجات المريض دون عناء.</p>
@@ -920,7 +774,7 @@
 
   <section id="ecosystem" style="padding-top: 0;">
     <div class="container">
-      <div class="ecosystem-box">
+      <div class="ecosystem-box reveal">
         <div class="section-header" style="margin-bottom: 12px;">
           <h2>منظومة طبية متكاملة تحت مظلة واحدة</h2>
           <p>نوفر للمريض شبكة دعم شاملة لضمان استمرارية الرعاية وأمان الحالة في كل وقت.</p>
@@ -949,16 +803,16 @@
 
   <section id="why-us" style="padding-top: 0;">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <h2>لماذا تختار Cura Care؟</h2>
         <p>نركز على الجودة، سرعة الاستجابة، وراحة الأسرة على مدار الساعة.</p>
       </div>
       <div class="grid-2">
-        <div class="card">
+        <div class="card reveal">
           <h3>خدمة عملاء ومتابعة 24/7</h3>
           <p>دعم ومتابعة متواصلة على مدار 24 ساعة مع سرعة استجابة لأي استفسار أو طارئ لتحقيق أعلى درجات الاطمئنان.</p>
         </div>
-        <div class="card">
+        <div class="card reveal">
           <h3>مرونة تناسب طبيعة الحالة والأسرة</h3>
           <p>نرشح الكادر الأنسب لكل حالة ونساعد في توفير المستلزمات والخدمات المساندة لتخفيف العبء عن الأسرة.</p>
         </div>
@@ -968,62 +822,73 @@
 
   <section id="contact" style="padding-top: 0;">
     <div class="container">
-      <div class="cta-box">
+      <div class="cta-box reveal">
         <h2>جاهزون لخدمة أسرتكم على مدار الساعة</h2>
         <p>تواصلوا معنا الآن لحجز زيارة تقييم أو الاستفسار عن خدمات التمريض المنزلي والمستلزمات الطبية.</p>
         <div class="cta-actions">
-          <a href="https://wa.me/201007467645" target="_blank" rel="noopener" class="btn btn-sky">واتساب 01007467645</a>
+          <a href="https://wa.me/201007467645" target="_blank" rel="noopener" class="btn btn-sky pulse-btn">واتساب 01007467645</a>
           <a href="tel:01124200986" class="btn btn-outline" style="color: #fff; border-color: #fff;">اتصال 01124200986</a>
         </div>
       </div>
+      <p class="disclaimer-note">
+        ملاحظة: المحتوى تعريفي وتنظيمي لخدمات الرعاية المنزلية ولا يُعد بديلاً عن التشخيص الطبي المباشر.
+      </p>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      جميع الحقوق محفوظة © Cura Care — رعاية صحية منزلية متكاملة (24/7)
+      جميع الحقوق محفوظة © كيورا كير | Cura Care — رعاية صحية منزلية متكاملة (24/7)
     </div>
   </footer>
-<script>
+
+  <script>
     (function () {
+      // Mobile Menu Toggle
       const menuBtn = document.getElementById('menuToggleBtn');
       const mainNav = document.getElementById('mainNav');
-      if (!menuBtn || !mainNav) return;
+      if (menuBtn && mainNav) {
+        let openedAtScrollY = 0;
+        let justToggled = false;
 
-      let openedAtScrollY = 0;
-      let justToggled = false;
-
-      function setMenuState(open) {
-        mainNav.classList.toggle('open', open);
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) {
-          openedAtScrollY = window.scrollY;
+        function setMenuState(open) {
+          mainNav.classList.toggle('open', open);
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (open) openedAtScrollY = window.scrollY;
         }
+
+        menuBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          setMenuState(!mainNav.classList.contains('open'));
+          justToggled = true;
+          setTimeout(function () { justToggled = false; }, 120);
+        });
+
+        mainNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setMenuState(false); });
+        });
+
+        window.addEventListener('scroll', function () {
+          if (justToggled) return;
+          if (mainNav.classList.contains('open') && Math.abs(window.scrollY - openedAtScrollY) > 25) {
+            setMenuState(false);
+          }
+        }, { passive: true });
       }
 
-      menuBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const nextState = !mainNav.classList.contains('open');
-        setMenuState(nextState);
-        justToggled = true;
-        setTimeout(function () {
-          justToggled = false;
-        }, 120);
-      });
-
-      mainNav.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          setMenuState(false);
+      // Scroll Reveal Animation
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
         });
-      });
+      }, { threshold: 0.12 });
 
-      window.addEventListener('scroll', function () {
-        if (justToggled) return;
-        if (mainNav.classList.contains('open') && Math.abs(window.scrollY - openedAtScrollY) > 25) {
-          setMenuState(false);
-        }
-      }, { passive: true });
+      reveals.forEach(function (el) { observer.observe(el); });
     })();
   </script>
 </body>
