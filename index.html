@@ -788,36 +788,46 @@
     </div>
   </footer>
 <script>
-    const menuBtn = document.getElementById('menuToggleBtn');
-    const mainNav = document.getElementById('mainNav');
-
-    function closeMobileMenu() {
+    (function () {
+      const menuBtn = document.getElementById('menuToggleBtn');
+      const mainNav = document.getElementById('mainNav');
       if (!menuBtn || !mainNav) return;
-      mainNav.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }
 
-    if (menuBtn && mainNav) {
+      let openedAtScrollY = 0;
+      let justToggled = false;
+
+      function setMenuState(open) {
+        mainNav.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          openedAtScrollY = window.scrollY;
+        }
+      }
+
       menuBtn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        const willOpen = !mainNav.classList.contains('open');
-        mainNav.classList.toggle('open', willOpen);
-        menuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const nextState = !mainNav.classList.contains('open');
+        setMenuState(nextState);
+        justToggled = true;
+        setTimeout(function () {
+          justToggled = false;
+        }, 120);
       });
 
       mainNav.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
-          closeMobileMenu();
+          setMenuState(false);
         });
       });
 
       window.addEventListener('scroll', function () {
-        if (mainNav.classList.contains('open')) {
-          closeMobileMenu();
+        if (justToggled) return;
+        if (mainNav.classList.contains('open') && Math.abs(window.scrollY - openedAtScrollY) > 25) {
+          setMenuState(false);
         }
       }, { passive: true });
-    }
+    })();
   </script>
 </body>
 </html>
