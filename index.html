@@ -782,6 +782,200 @@
   opacity: 1 !important;
   transform: none !important;
 }
+  /* ===== منظومة طبية متكاملة: لوحات تحت بعضها ولوحات زجاجية شفافة ===== */
+.cc-eco-rows {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.cc-eco-row {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) 1fr;
+  gap: 20px;
+  align-items: stretch;
+  background: linear-gradient(135deg, #f8fbfe 0%, #eef6fc 100%);
+  border: 1px solid rgba(15, 44, 89, 0.12);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 10px 26px rgba(15, 44, 89, 0.05);
+}
+
+.cc-eco-lead {
+  background: linear-gradient(145deg, var(--navy), #163d78);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 22px rgba(15, 44, 89, 0.14);
+}
+
+.cc-eco-lead-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 700;
+  color: #bae6fd;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.cc-eco-lead h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.cc-eco-lead p {
+  font-size: 13.5px;
+  color: #dbeafe;
+  line-height: 1.6;
+}
+
+.cc-glass-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 10px;
+  align-content: start;
+}
+
+.cc-glass-mini {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 13px;
+  padding: 11px 13px;
+  box-shadow: 0 6px 16px rgba(15, 44, 89, 0.06);
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  text-align: right;
+}
+
+.cc-glass-mini:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 22px rgba(40, 169, 224, 0.14);
+}
+
+.cc-glass-mini strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.cc-glass-mini span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* صندوق الأجهزة الطبية (54 جهازاً) مع حركة تمرير وسحب */
+.cc-devices-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cc-devices-scroll {
+  max-height: 310px;
+  overflow-y: auto;
+  padding-left: 6px;
+  scrollbar-width: thin;
+}
+
+.cc-devices-scroll.expanded {
+  max-height: none;
+}
+
+.cc-toggle-devices-btn {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--navy);
+  border: 1px solid rgba(15, 44, 89, 0.2);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.cc-toggle-devices-btn:hover {
+  background: var(--sky);
+  color: #ffffff;
+  border-color: var(--sky);
+}
+
+/* لوحة سيارة الإسعاف الزجاجية */
+.cc-ambulance-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 20px rgba(15, 44, 89, 0.07);
+}
+
+.cc-ambulance-icon {
+  font-size: 34px;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(40, 169, 224, 0.18), rgba(20, 184, 166, 0.18));
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cc-ambulance-info strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.cc-ambulance-info p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .cc-eco-row {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .cc-glass-subgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cc-ambulance-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cc-glass-subgrid {
+    grid-template-columns: 1fr;
+  }
+}  
   </style>
 </head>
 <body>
@@ -926,113 +1120,177 @@
       </div>
     </div>
   </section>
-
- <section id="ecosystem" style="padding-top: 0;">
+<section id="ecosystem" style="padding-top: 0;">
     <div class="container">
       <div class="ecosystem-box reveal">
-        <div class="section-header" style="margin-bottom: 12px;">
+        <div class="section-header" style="margin-bottom: 16px;">
           <h2>منظومة طبية متكاملة تحت مظلة واحدة</h2>
-          <p>نوفر للمريض شبكة دعم شاملة لضمان استمرارية الرعاية وأمان الحالة في كل وقت.</p>
+          <p>لوحات متكاملة وأمام كل لوحة عناصرها داخل لوحات زجاجية شفافة قليلاً لسهولة التصفح.</p>
         </div>
 
-        <div class="eco-list">
-          <div class="eco-item">
-            <strong>نخبة من الأطباء</strong>
-            <span>متابعة وتوجيه طبي للحالة</span>
+        <div class="cc-eco-rows">
+          <!-- 1. أطباء في جميع التخصصات -->
+          <div class="cc-eco-row">
+            <div class="cc-eco-lead">
+              <span class="cc-eco-lead-tag">زيارات منزلية</span>
+              <h3>أطباء في جميع التخصصات</h3>
+              <p>كشف ومتابعة طبية في المنزل بمختلف التخصصات الطبية.</p>
+            </div>
+            <div class="cc-glass-subgrid">
+              <div class="cc-glass-mini"><strong>الباطنة العامة</strong><span>متابعة الأمراض المزمنة</span></div>
+              <div class="cc-glass-mini"><strong>القلب والأوعية</strong><span>تقييم الضغط والنبض</span></div>
+              <div class="cc-glass-mini"><strong>المخ والأعصاب</strong><span>متابعة الحالات العصبية</span></div>
+              <div class="cc-glass-mini"><strong>العظام والعمود الفقري</strong><span>تقييم الآلام والحركة</span></div>
+              <div class="cc-glass-mini"><strong>الصدر والجهاز التنفسي</strong><span>متابعة التنفس والصدر</span></div>
+              <div class="cc-glass-mini"><strong>الجهاز الهضمي والكبد</strong><span>استشارات الهضم والكبد</span></div>
+              <div class="cc-glass-mini"><strong>السكر والغدد الصماء</strong><span>تنظيم السكر والهرمونات</span></div>
+              <div class="cc-glass-mini"><strong>الكلى والمسالك</strong><span>متابعة وظائف الكلى</span></div>
+              <div class="cc-glass-mini"><strong>الأورام والرعاية التلطيفية</strong><span>دعم ومتابعة متخصصة</span></div>
+              <div class="cc-glass-mini"><strong>الجراحة العامة</strong><span>متابعة الجروح والعمليات</span></div>
+              <div class="cc-glass-mini"><strong>طب المسنين</strong><span>رعاية طبية لكبار السن</span></div>
+              <div class="cc-glass-mini"><strong>الطب النفسي</strong><span>استشارات ودعم نفسي</span></div>
+              <div class="cc-glass-mini"><strong>الأطفال وحديثي الولادة</strong><span>كشف ومتابعة منزلية</span></div>
+              <div class="cc-glass-mini"><strong>الجلدية</strong><span>فحص وعلاج الأمراض الجلدية</span></div>
+              <div class="cc-glass-mini"><strong>الأنف والأذن والحنجرة</strong><span>تقييم وعلاج منزلي</span></div>
+              <div class="cc-glass-mini"><strong>العلاج الطبيعي والتغذية</strong><span>تأهيل وحميات علاجية</span></div>
+            </div>
           </div>
-          <div class="eco-item">
-            <strong>مراكز الأشعة</strong>
-            <span>تسهيل الفحوصات والتصوير الطبي</span>
+
+          <!-- 2. تمريض منزلي -->
+          <div class="cc-eco-row">
+            <div class="cc-eco-lead">
+              <span class="cc-eco-lead-tag">رعاية تمريضية</span>
+              <h3>تمريض منزلي</h3>
+              <p>كوادر تمريضية مؤهلة حسب طبيعة الحالة وساعات الرعاية المطلوبة.</p>
+            </div>
+            <div class="cc-glass-subgrid">
+              <div class="cc-glass-mini"><strong>ممرض</strong><span>متابعة وحقن ومحاليل وعناية</span></div>
+              <div class="cc-glass-mini"><strong>ممرضة</strong><span>رعاية تمريضية دقيقة بالمنزل</span></div>
+              <div class="cc-glass-mini"><strong>تمريض مقيم</strong><span>إقامة ورعاية مستمرة على مدار اليوم</span></div>
+              <div class="cc-glass-mini"><strong>مساعد تمريض</strong><span>دعم يومي ومساعدة في الرعاية</span></div>
+            </div>
           </div>
-          <div class="eco-item">
-            <strong>معامل التحاليل</strong>
-            <span>دعم المتابعة المخبرية الدورية</span>
+
+          <!-- 3. الأجهزة الطبية (54 جهازاً) -->
+          <div class="cc-eco-row">
+            <div class="cc-eco-lead">
+              <span class="cc-eco-lead-tag">تجهيز طبي شامل</span>
+              <h3>الأجهزة الطبية</h3>
+              <p>أكثر من 50 جهازاً ومستلزماً طبياً لتجهيز المنزل بالكامل.</p>
+            </div>
+            <div class="cc-devices-panel">
+              <div class="cc-glass-subgrid cc-devices-scroll" id="ccDevicesScroll">
+                <div class="cc-glass-mini"><strong>جهاز قياس الضغط الرقمي</strong><span>مراقبة ضغط الدم</span></div>
+                <div class="cc-glass-mini"><strong>جهاز ضغط زئبقي / ساعتي</strong><span>قياس إكلينيكي دقيق</span></div>
+                <div class="cc-glass-mini"><strong>جهاز قياس السكر بالدم</strong><span>متابعة مستوى الجلوكوز</span></div>
+                <div class="cc-glass-mini"><strong>مقياس الأكسجين والنبض</strong><span>نسبة تشبع الأكسجين SpO2</span></div>
+                <div class="cc-glass-mini"><strong>ترمومتر طبي رقمي</strong><span>قياس درجة الحرارة</span></div>
+                <div class="cc-glass-mini"><strong>ترمومتر بالأشعة تحت الحمراء</strong><span>قياس سريع عن بُعد</span></div>
+                <div class="cc-glass-mini"><strong>مكثف أكسجين منزلي 5 لتر</strong><span>إمداد مستمر بالأكسجين</span></div>
+                <div class="cc-glass-mini"><strong>مكثف أكسجين منزلي 10 لتر</strong><span>تدفق عالٍ للأكسجين</span></div>
+                <div class="cc-glass-mini"><strong>مكثف أكسجين محمول</strong><span>للتنقل خارج المنزل</span></div>
+                <div class="cc-glass-mini"><strong>أسطوانة أكسجين طبية</strong><span>احتياطي وطوارئ</span></div>
+                <div class="cc-glass-mini"><strong>جهاز تنفس صناعي CPAP</strong><span>دعم التنفس أثناء النوم</span></div>
+                <div class="cc-glass-mini"><strong>جهاز تنفس صناعي BiPAP</strong><span>دعم ضغطين للشهيق والزفير</span></div>
+                <div class="cc-glass-mini"><strong>جهاز تنفس صناعي Ventilator</strong><span>دعم تنفسي متقدم</span></div>
+                <div class="cc-glass-mini"><strong>جهاز جلسات البخار (Nebulizer)</strong><span>توصيل الدواء للاستنشاق</span></div>
+                <div class="cc-glass-mini"><strong>جهاز شفط البلغم (Suction)</strong><span>تنظيف مجرى التنفس</span></div>
+                <div class="cc-glass-mini"><strong>سرير طبي يدوي</strong><span>تعديل الارتفاع والظهر</span></div>
+                <div class="cc-glass-mini"><strong>سرير طبي كهربائي</strong><span>تحكم كهربائي مريح</span></div>
+                <div class="cc-glass-mini"><strong>مرتبة هوائية ضد القرح</strong><span>توزيع الضغط وحماية الجلد</span></div>
+                <div class="cc-glass-mini"><strong>مرتبة مائية / رغوية طبية</strong><span>راحة ودعم للفراش</span></div>
+                <div class="cc-glass-mini"><strong>كرسي متحرك عادي</strong><span>تنقل سلس داخل المنزل</span></div>
+                <div class="cc-glass-mini"><strong>كرسي متحرك خفيف</strong><span>سهل الطي والحركة</span></div>
+                <div class="cc-glass-mini"><strong>كرسي متحرك كهربائي</strong><span>حركة آلية بتحكم سهل</span></div>
+                <div class="cc-glass-mini"><strong>كرسي حمام طبي (Commode)</strong><span>تسهيل الاستخدام اليومي</span></div>
+                <div class="cc-glass-mini"><strong>مشاية طبية ثابتة</strong><span>دعم وثبات أثناء المشي</span></div>
+                <div class="cc-glass-mini"><strong>مشاية بعجلات / رولاتور</strong><span>حركة أسهل وأقل مجهوداً</span></div>
+                <div class="cc-glass-mini"><strong>عكاز طبي إبطي</strong><span>مساندة للحركة بعد الإصابات</span></div>
+                <div class="cc-glass-mini"><strong>عكاز مرفقي / عصا طبية</strong><span>ثبات إضافي للمشي</span></div>
+                <div class="cc-glass-mini"><strong>مضخة محاليل وريدية (Infusion)</strong><span>تنظيم سرعة المحاليل</span></div>
+                <div class="cc-glass-mini"><strong>مضخة تغذية أنبوبية</strong><span>تغذية دقيقة عبر الأنبوب</span></div>
+                <div class="cc-glass-mini"><strong>حامل محاليل طبي</strong><span>تثبيت أكياس المحاليل</span></div>
+                <div class="cc-glass-mini"><strong>جهاز تخطيط القلب (ECG)</strong><span>رسم قلب منزلي</span></div>
+                <div class="cc-glass-mini"><strong>شاشة مراقبة العلامات الحيوية</strong><span>متابعة النبض والأكسجين</span></div>
+                <div class="cc-glass-mini"><strong>سماعة طبيب (Stethoscope)</strong><span>فحص القلب والصدر</span></div>
+                <div class="cc-glass-mini"><strong>جهاز سونار محمول</strong><span>تصوير موجات فوق صوتية</span></div>
+                <div class="cc-glass-mini"><strong>جهاز أشعة سينية محمول</strong><span>تصوير X-Ray بالمنزل</span></div>
+                <div class="cc-glass-mini"><strong>جهاز قياس سكر مستمر (CGM)</strong><span>متابعة لحظية للسكر</span></div>
+                <div class="cc-glass-mini"><strong>جهاز قياس سيولة الدم (INR)</strong><span>متابعة منزلية للسيولة</span></div>
+                <div class="cc-glass-mini"><strong>جهاز علاج طبيعي TENS</strong><span>تسكين الآلام بالنبضات</span></div>
+                <div class="cc-glass-mini"><strong>جهاز تحفيز عضلي EMS</strong><span>تنشيط وتقوية العضلات</span></div>
+                <div class="cc-glass-mini"><strong>جهاز موجات فوق صوتية علاجية</strong><span>تأهيل الأنسجة والمفاصل</span></div>
+                <div class="cc-glass-mini"><strong>كمادات حرارية وباردة طبية</strong><span>تخفيف التيبس والتورم</span></div>
+                <div class="cc-glass-mini"><strong>دعامة رقبة طبية</strong><span>تثبيت ودعم فقرات العنق</span></div>
+                <div class="cc-glass-mini"><strong>مشد ظهر وقطنية طبي</strong><span>دعم أسفل الظهر</span></div>
+                <div class="cc-glass-mini"><strong>جبيرة ودعامة ركبة / كاحل</strong><span>تثبيت وحماية المفاصل</span></div>
+                <div class="cc-glass-mini"><strong>جوارب طبية للدوالي</strong><span>تحسين الدورة الدموية</span></div>
+                <div class="cc-glass-mini"><strong>أدوات العناية بالجروح والغيار</strong><span>تعقيم وضمادات طبية</span></div>
+                <div class="cc-glass-mini"><strong>قسطرة بولية وأكياس تجميع</strong><span>متابعة وعناية تمريضية</span></div>
+                <div class="cc-glass-mini"><strong>أنابيب رايل والتغذية</strong><span>تجهيز ودعم التغذية</span></div>
+                <div class="cc-glass-mini"><strong>سرنجات ومستلزمات سحب</strong><span>أدوات معقمة للاستخدام</span></div>
+                <div class="cc-glass-mini"><strong>قفازات وكمامات طبية</strong><span>وقاية وتعقيم مستمر</span></div>
+                <div class="cc-glass-mini"><strong>مطهرات ومعقمات طبية</strong><span>تعقيم الأسطح والأيدي</span></div>
+                <div class="cc-glass-mini"><strong>جهاز قياس الوزن والطول الطبي</strong><span>متابعة التغذية والحالة</span></div>
+                <div class="cc-glass-mini"><strong>وسادة طبية لوضع الساق/الظهر</strong><span>دعم وراحة أثناء الاستلقاء</span></div>
+                <div class="cc-glass-mini"><strong>حقيبة إسعافات أولية منزلية</strong><span>تجهيز أساسي للطوارئ</span></div>
+              </div>
+              <button type="button" class="cc-toggle-devices-btn" id="ccToggleDevicesBtn">
+                عرض كل الأجهزة (54 جهازاً)
+              </button>
+            </div>
           </div>
-          <div class="eco-item">
-            <strong>خدمات الإسعاف</strong>
-            <span>جاهزية ودعم عند الحاجة الطارئة</span>
+
+          <!-- 4. خدمات الأشعة المنزلية -->
+          <div class="cc-eco-row">
+            <div class="cc-eco-lead">
+              <span class="cc-eco-lead-tag">تصوير وتشخيص</span>
+              <h3>خدمات الأشعة المنزلية</h3>
+              <p>فحوصات تصوير طبي في المنزل لتجنب مشقة انتقال المريض.</p>
+            </div>
+            <div class="cc-glass-subgrid">
+              <div class="cc-glass-mini"><strong>خدمة السونار المنزلي</strong><span>موجات فوق صوتية بالمنزل</span></div>
+              <div class="cc-glass-mini"><strong>أشعة X-Ray</strong><span>أشعة سينية منزلية سريعة</span></div>
+              <div class="cc-glass-mini"><strong>خدمة الإيكو المنزلي</strong><span>موجات صوتية على القلب بالمنزل</span></div>
+              <div class="cc-glass-mini"><strong>دوبلر الأوعية الدموية</strong><span>فحص تدفق الدم والشرايين</span></div>
+            </div>
           </div>
-        </div>
 
-        <div class="cc-scroll-strip" id="scroll-showcase">
-          <div class="cc-scroll-track" id="ccScrollTrack">
-            <div class="cc-scroll-card">
-              <img src="photo_1_2026-12-11_12-05-44.jpg" alt="قياس الضغط والمتابعة الحيوية بالمنزل" />
-              <div class="cc-scroll-caption">
-                <strong>متابعة العلامات الحيوية</strong>
-                <span>قياس الضغط والمتابعة الدقيقة داخل المنزل</span>
-              </div>
+          <!-- 5. سحب التحاليل المنزلية -->
+          <div class="cc-eco-row">
+            <div class="cc-eco-lead">
+              <span class="cc-eco-lead-tag">فحوصات مخبرية</span>
+              <h3>سحب التحاليل المنزلية</h3>
+              <p>سحب عينات دم وبول وإرسالها لمعامل معتمدة بدقة وأمان.</p>
             </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_2_2026-12-11_12-05-44.jpg" alt="رعاية منزلية ومحاليل طبية باطمئنان" />
-              <div class="cc-scroll-caption">
-                <strong>راحة واطمئنان المريض</strong>
-                <span>رعاية تمريضية لطيفة في أجواء منزلية مريحة</span>
-              </div>
+            <div class="cc-glass-subgrid">
+              <div class="cc-glass-mini"><strong>CBC</strong><span>صورة دم كاملة</span></div>
+              <div class="cc-glass-mini"><strong>CRP</strong><span>بروتين سي التفاعلي</span></div>
+              <div class="cc-glass-mini"><strong>ESR</strong><span>سرعة الترسيب</span></div>
+              <div class="cc-glass-mini"><strong>HbA1c</strong><span>السكر التراكمي</span></div>
+              <div class="cc-glass-mini"><strong>تحاليل السكر</strong><span>صائم وفاطر وعشوائي</span></div>
+              <div class="cc-glass-mini"><strong>وظائف الكلى</strong><span>الكرياتينين واليوريا</span></div>
+              <div class="cc-glass-mini"><strong>وظائف الكبد</strong><span>الإنزيمات والصفراء</span></div>
+              <div class="cc-glass-mini"><strong>الدهون والكوليسترول</strong><span>Lipid Profile</span></div>
+              <div class="cc-glass-mini"><strong>الغدة الدرقية</strong><span>TSH - Free T3 - Free T4</span></div>
+              <div class="cc-glass-mini"><strong>السيولة</strong><span>PT - INR - PTT - D-Dimer</span></div>
+              <div class="cc-glass-mini"><strong>الفيتامينات والمعادن</strong><span>Vitamin D - B12 - Iron - Ferritin</span></div>
+              <div class="cc-glass-mini"><strong>مزارع وتحاليل أخرى</strong><span>دم، بول، براز، ومزارع ميكروبية</span></div>
             </div>
+          </div>
 
-            <div class="cc-scroll-card">
-              <img src="photo_3_2026-12-11_12-05-44.jpg" alt="تجهيز الحقن والعلاجات بدقة وتعقيم" />
-              <div class="cc-scroll-caption">
-                <strong>دقة وتعقيم طبي</strong>
-                <span>تجهيز الأدوية والحقن بأعلى معايير الأمان</span>
-              </div>
+          <!-- 6. خدمة النقل بسيارات الإسعاف -->
+          <div class="cc-eco-row">
+            <div class="cc-eco-lead">
+              <span class="cc-eco-lead-tag">نقل طبي مجهز</span>
+              <h3>خدمة النقل بسيارات الإسعاف</h3>
+              <p>تنقل آمن ومنسق للمرضى في الحالات الطارئة أو المواعيد الطبية.</p>
             </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_4_2026-12-11_12-05-44.jpg" alt="مراجعة التقارير والخطط العلاجية" />
-              <div class="cc-scroll-caption">
-                <strong>متابعة طبية منظمة</strong>
-                <span>مراجعة الحالة والخطط العلاجية بشكل مستمر</span>
-              </div>
-            </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_5_2026-12-11_12-05-44.jpg" alt="كادر تمريضي مؤهل ومتخصص" />
-              <div class="cc-scroll-caption">
-                <strong>كادر تمريض متخصص</strong>
-                <span>فريق مؤهل بخبرة عملية وحسن تعامل إنساني</span>
-              </div>
-            </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_6_2026-12-11_12-05-44.jpg" alt="رعاية كبار السن داخل المنزل" />
-              <div class="cc-scroll-caption">
-                <strong>رعاية كبار السن</strong>
-                <span>اهتمام ومتابعة إنسانية يومية لكبار السن</span>
-              </div>
-            </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_7_2026-12-11_12-05-44.jpg" alt="استشارات وزيارات الأطباء" />
-              <div class="cc-scroll-caption">
-                <strong>زيارات الأطباء</strong>
-                <span>توجيه طبي واستشارات في مختلف التخصصات</span>
-              </div>
-            </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_8_2026-12-11_12-05-44.jpg" alt="خبرة طبية وإشراف علاجي" />
-              <div class="cc-scroll-caption">
-                <strong>إشراف طبي موثوق</strong>
-                <span>تقييم دقيق ودعم مستمر لاستقرار الحالة</span>
-              </div>
-            </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_9_2026-12-11_12-05-44.jpg" alt="فريق دعم طبي واستشاري" />
-              <div class="cc-scroll-caption">
-                <strong>استجابة ودعم سريع</strong>
-                <span>تنسيق متكامل لخدمة المريض والأسرة</span>
-              </div>
-            </div>
-
-            <div class="cc-scroll-card">
-              <img src="photo_10_2026-12-11_12-05-44.jpg" alt="رعاية صحية متكاملة في Cura Care" />
-              <div class="cc-scroll-caption">
-                <strong>منظومة Cura Care</strong>
-                <span>رعاية صحية منزلية تجمع بين الخبرة والاهتمام</span>
+            <div class="cc-ambulance-card">
+              <div class="cc-ambulance-icon" aria-hidden="true">🚑</div>
+              <div class="cc-ambulance-info">
+                <strong>سيارة إسعاف مجهزة للنقل الطبي</strong>
+                <p>توفير سيارات إسعاف مجهزة لنقل المرضى بأمان وراحة من وإلى المنزل أو المستشفيات ومراكز الفحوصات وفق متطلبات الحالة.</p>
               </div>
             </div>
           </div>
@@ -1160,6 +1418,18 @@
 
       reveals.forEach(function (el) { observer.observe(el); });
     })();
+  (function () {
+  const toggleBtn = document.getElementById("ccToggleDevicesBtn");
+  const scrollBox = document.getElementById("ccDevicesScroll");
+  if (!toggleBtn || !scrollBox) return;
+
+  toggleBtn.addEventListener("click", function () {
+    const isExpanded = scrollBox.classList.toggle("expanded");
+    toggleBtn.textContent = isExpanded
+      ? "تصغير قائمة الأجهزة (54 جهازاً)"
+      : "عرض كل الأجهزة (54 جهازاً)";
+  });
+})();
   </script>
 </body>
 </html>
