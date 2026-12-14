@@ -1093,6 +1093,46 @@
   opacity: 1 !important;
   transform: translateY(0) scale(1) !important;
 } 
+    /* فرض اللون الأزرق الغامق للتبويب النشط وإظهار اللوحة داخل الصندوق */
+#ecosystem .cc-stack-tab.is-active,
+#ecosystem .cc-stack-tab.is-active:hover,
+#ecosystem .cc-stack-tab.is-active:focus {
+  background: linear-gradient(145deg, #0f2c59, #1b4b8c) !important;
+  color: #ffffff !important;
+  border-color: #0f2c59 !important;
+  box-shadow: 0 18px 36px rgba(15, 44, 89, 0.28) !important;
+  transform: translateY(-6px) !important;
+}
+
+#ecosystem .cc-stack-tab.is-active .cc-stack-title,
+#ecosystem .cc-stack-tab.is-active .cc-stack-hint {
+  color: #ffffff !important;
+}
+
+#ecosystem .cc-stack-tab.is-active .cc-stack-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #e0f2fe !important;
+}
+
+#ecosystem .cc-drawer-panel {
+  display: none !important;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#ecosystem .cc-drawer-panel.is-open {
+  display: block !important;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 14px;
+}
+
+#ecosystem .cc-drawer-panel.is-open .cc-glass-item,
+#ecosystem .cc-drawer-panel.is-open .cc-ambulance-box {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
   </style>
 </head>
 <body>
@@ -1708,6 +1748,74 @@
       e.stopPropagation();
       closeAll();
     });
+  });
+})();
+  (function () {
+  const section = document.getElementById("ecosystem");
+  if (!section) return;
+
+  const tabs = Array.from(section.querySelectorAll(".cc-stack-tab"));
+  const panels = Array.from(section.querySelectorAll(".cc-drawer-panel"));
+  const closeBtns = Array.from(section.querySelectorAll("[data-close], .cc-drawer-close"));
+
+  function resetAll() {
+    tabs.forEach((t) => {
+      t.classList.remove("is-active");
+      t.setAttribute("aria-selected", "false");
+    });
+    panels.forEach((p) => {
+      p.classList.remove("is-open");
+    });
+  }
+
+  function toggleTab(tab) {
+    const targetId = tab.getAttribute("data-target");
+    const targetPanel = targetId ? document.getElementById(targetId) : null;
+    const alreadyOpen =
+      tab.classList.contains("is-active") &&
+      targetPanel &&
+      targetPanel.classList.contains("is-open");
+
+    resetAll();
+
+    if (!alreadyOpen && targetPanel) {
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+      targetPanel.classList.add("is-open");
+    }
+  }
+
+  // إخفاء أي لوحة مفتوحة بالخطأ عند التحميل ما لم يكن هناك تبويب نشط واحد فقط
+  const activeTabs = tabs.filter((t) => t.classList.contains("is-active"));
+  if (activeTabs.length === 1) {
+    toggleTab(activeTabs[0]);
+    toggleTab(activeTabs[0]); // يثبتها مفتوحة مرة واحدة فقط
+  } else {
+    resetAll();
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener(
+      "click",
+      function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        toggleTab(tab);
+      },
+      true
+    );
+  });
+
+  closeBtns.forEach((btn) => {
+    btn.addEventListener(
+      "click",
+      function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        resetAll();
+      },
+      true
+    );
   });
 })();
   </script>
