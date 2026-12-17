@@ -1355,24 +1355,22 @@
   }
 }
 /* [Cura Care] نهاية كود CSS الخاص باللوح الزجاجي وقائمة الخدمات - قسم خدمات التمريض المنزلي */
-    /* [Cura Care] بداية كود CSS الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي */
+/* [Cura Care] بداية كود CSS الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي */
 .cc-syringe-guide {
-  /* متغيرات سهلة التعديل لمكان وحجم السرنجة */
-  --cc-syringe-size: 86px;
+  --cc-syringe-size: 82px;
   --cc-syringe-top: 22%;
-  --cc-syringe-side: -120px;
 
   position: absolute;
   top: var(--cc-syringe-top);
-  left: var(--cc-syringe-side);
-  z-index: 4;
+  left: 8px;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   pointer-events: none;
   user-select: none;
   opacity: 0;
-  transform: translateX(-24px);
+  transform: translateX(-16px);
   transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1380,14 +1378,14 @@
   width: var(--cc-syringe-size);
   height: auto;
   display: block;
-  filter: drop-shadow(0 8px 16px rgba(15, 44, 89, 0.24));
+  filter: drop-shadow(0 8px 16px rgba(15, 44, 89, 0.28));
 }
 
 .cc-syringe-bubble {
   background: rgba(255, 255, 255, 0.96);
   color: #0f2c59;
-  border: 1px solid rgba(15, 76, 129, 0.22);
-  box-shadow: 0 8px 20px rgba(15, 44, 89, 0.16);
+  border: 1px solid rgba(15, 76, 129, 0.25);
+  box-shadow: 0 8px 20px rgba(15, 44, 89, 0.18);
   padding: 6px 11px;
   border-radius: 999px;
   font-size: 12px;
@@ -1396,25 +1394,22 @@
   line-height: 1.2;
 }
 
-/* عند الدخول مع الـ Scroll */
 .cc-syringe-guide.is-active {
   opacity: 1;
-  left: 10px;
   transform: translateX(0);
 }
 
 .cc-syringe-guide.is-swiping .cc-syringe-mascot {
-  animation: ccSyringeDragHint 1.45s ease-in-out 2;
+  animation: ccSyringeDragHint 1.4s ease-in-out 2;
 }
 
 .cc-syringe-guide.is-swiping .cc-syringe-bubble {
-  animation: ccBubblePulse 1.45s ease-in-out 2;
+  animation: ccBubblePulse 1.4s ease-in-out 2;
 }
 
-/* اختفاء هادئ بعد انتهاء المدة */
 .cc-syringe-guide.is-fading {
   opacity: 0;
-  transform: translateX(-18px);
+  transform: translateX(-14px);
 }
 
 @keyframes ccSyringeDragHint {
@@ -1422,10 +1417,10 @@
     transform: translateX(0) rotate(0deg);
   }
   45% {
-    transform: translateX(22px) rotate(-7deg);
+    transform: translateX(20px) rotate(-7deg);
   }
   75% {
-    transform: translateX(-6px) rotate(3deg);
+    transform: translateX(-5px) rotate(3deg);
   }
 }
 
@@ -1434,13 +1429,13 @@
     transform: translateX(0);
   }
   45% {
-    transform: translateX(12px);
+    transform: translateX(10px);
   }
 }
 
 @media (max-width: 560px) {
   .cc-syringe-guide {
-    --cc-syringe-size: 74px;
+    --cc-syringe-size: 72px;
     --cc-syringe-top: 24%;
   }
 
@@ -2353,10 +2348,10 @@
 })();
 </script>
 <!-- [Cura Care] نهاية كود JavaScript الخاص بالسحب التلقائي عند التمرير - قسم خدمات التمريض المنزلي -->
-  <!-- [Cura Care] بداية كود JavaScript الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي -->
+ <!-- [Cura Care] بداية كود JavaScript الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي -->
 <script>
 (function () {
-  function initSyringeGuide() {
+  function runSyringeAnimation() {
     const heroCard = document.querySelector(".cc-nursing-hero-card");
     const showcase = document.querySelector(".cc-nursing-showcase");
     const syringe = document.querySelector(".cc-syringe-guide");
@@ -2376,65 +2371,81 @@
       }, 480);
     };
 
-    // لو المستخدم لمس الكارت أو سحب السلايدر، تختفي بهدوء فوراً دون إعاقة التفاعل
+    const startGuideOnce = () => {
+      if (triggered) return;
+      triggered = true;
+
+      syringe.classList.remove("is-fading");
+      requestAnimationFrame(() => {
+        syringe.classList.add("is-active");
+      });
+
+      setTimeout(() => {
+        if (!syringe.classList.contains("is-fading")) {
+          syringe.classList.add("is-swiping");
+        }
+      }, 300);
+
+      if (showcase && window.innerWidth <= 900 && showcase.scrollWidth > showcase.clientWidth + 15) {
+        setTimeout(() => {
+          if (syringe.classList.contains("is-fading")) return;
+          const maxScroll = showcase.scrollWidth - showcase.clientWidth;
+          const step = Math.min(75, maxScroll);
+          const targetLeft = getComputedStyle(showcase).direction === "rtl" ? -step : step;
+          showcase.scrollTo({ left: targetLeft, behavior: "smooth" });
+
+          setTimeout(() => {
+            if (syringe.classList.contains("is-fading")) return;
+            showcase.scrollTo({ left: 0, behavior: "smooth" });
+          }, 650);
+        }, 500);
+      }
+
+      fadeTimer = setTimeout(() => {
+        dismissSyringe();
+      }, 4500);
+    };
+
     heroCard.addEventListener("pointerdown", dismissSyringe, { passive: true });
     heroCard.addEventListener("touchstart", dismissSyringe, { passive: true });
     if (showcase) {
       showcase.addEventListener("scroll", dismissSyringe, { passive: true });
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !triggered) {
-            triggered = true;
-            observer.disconnect();
+    const checkPosition = () => {
+      if (triggered) return;
+      const rect = heroCard.getBoundingClientRect();
+      const viewHeight = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < viewHeight * 0.85 && rect.bottom > viewHeight * 0.15) {
+        startGuideOnce();
+        window.removeEventListener("scroll", checkPosition);
+      }
+    };
 
-            // 1. دخول السرنجة والفقاعة من الجنب
-            requestAnimationFrame(() => {
-              syringe.classList.add("is-active");
-            });
-
-            // 2. بدء حركة السحب الخفيفة رايحة جاية بعد الدخول مباشرة
-            setTimeout(() => {
-              if (!syringe.classList.contains("is-fading")) {
-                syringe.classList.add("is-swiping");
-              }
-            }, 350);
-
-            // 3. سحبة خفيفة متزامنة مع السلايدر على الموبايل إذا أمكن
-            if (showcase && window.innerWidth <= 900 && showcase.scrollWidth > showcase.clientWidth + 15) {
-              setTimeout(() => {
-                if (syringe.classList.contains("is-fading")) return;
-                const maxScroll = showcase.scrollWidth - showcase.clientWidth;
-                const step = Math.min(75, maxScroll);
-                const targetLeft = getComputedStyle(showcase).direction === "rtl" ? -step : step;
-                showcase.scrollTo({ left: targetLeft, behavior: "smooth" });
-
-                setTimeout(() => {
-                  if (syringe.classList.contains("is-fading")) return;
-                  showcase.scrollTo({ left: 0, behavior: "smooth" });
-                }, 650);
-              }, 550);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !triggered) {
+              observer.disconnect();
+              window.removeEventListener("scroll", checkPosition);
+              startGuideOnce();
             }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      observer.observe(heroCard);
+    }
 
-            // 4. اختفاء تلقائي هادئ بعد حوالي 4.5 ثانية
-            fadeTimer = setTimeout(() => {
-              dismissSyringe();
-            }, 4500);
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(heroCard);
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    setTimeout(checkPosition, 400);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initSyringeGuide);
+    document.addEventListener("DOMContentLoaded", runSyringeAnimation);
   } else {
-    initSyringeGuide();
+    runSyringeAnimation();
   }
 })();
 </script>
