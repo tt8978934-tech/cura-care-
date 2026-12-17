@@ -1355,6 +1355,101 @@
   }
 }
 /* [Cura Care] نهاية كود CSS الخاص باللوح الزجاجي وقائمة الخدمات - قسم خدمات التمريض المنزلي */
+    /* [Cura Care] بداية كود CSS الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي */
+.cc-syringe-guide {
+  /* متغيرات سهلة التعديل لمكان وحجم السرنجة */
+  --cc-syringe-size: 86px;
+  --cc-syringe-top: 22%;
+  --cc-syringe-side: -120px;
+
+  position: absolute;
+  top: var(--cc-syringe-top);
+  left: var(--cc-syringe-side);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-syringe-mascot {
+  width: var(--cc-syringe-size);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(15, 44, 89, 0.24));
+}
+
+.cc-syringe-bubble {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f2c59;
+  border: 1px solid rgba(15, 76, 129, 0.22);
+  box-shadow: 0 8px 20px rgba(15, 44, 89, 0.16);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* عند الدخول مع الـ Scroll */
+.cc-syringe-guide.is-active {
+  opacity: 1;
+  left: 10px;
+  transform: translateX(0);
+}
+
+.cc-syringe-guide.is-swiping .cc-syringe-mascot {
+  animation: ccSyringeDragHint 1.45s ease-in-out 2;
+}
+
+.cc-syringe-guide.is-swiping .cc-syringe-bubble {
+  animation: ccBubblePulse 1.45s ease-in-out 2;
+}
+
+/* اختفاء هادئ بعد انتهاء المدة */
+.cc-syringe-guide.is-fading {
+  opacity: 0;
+  transform: translateX(-18px);
+}
+
+@keyframes ccSyringeDragHint {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  45% {
+    transform: translateX(22px) rotate(-7deg);
+  }
+  75% {
+    transform: translateX(-6px) rotate(3deg);
+  }
+}
+
+@keyframes ccBubblePulse {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(12px);
+  }
+}
+
+@media (max-width: 560px) {
+  .cc-syringe-guide {
+    --cc-syringe-size: 74px;
+    --cc-syringe-top: 24%;
+  }
+
+  .cc-syringe-bubble {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+}
+/* [Cura Care] نهاية كود CSS الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي */
   </style>
 </head>
 <body>
@@ -1569,6 +1664,41 @@
     </ul>
   </div>
 </div>
+      <!-- [Cura Care] بداية كود HTML الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي -->
+<div class="cc-syringe-guide" aria-hidden="true">
+  <div class="cc-syringe-bubble">اسحب للمزيد ←</div>
+
+  <svg class="cc-syringe-mascot" viewBox="0 0 110 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- الإبرة العلوية -->
+    <line x1="78" y1="8" x2="94" y2="24" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="74" y1="12" x2="83" y2="21" stroke="#0f4c81" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- جسم السرنجة -->
+    <g transform="rotate(45 55 58)">
+      <!-- أسطوانة السائل الأزرق -->
+      <rect x="39" y="26" width="32" height="52" rx="5" fill="#e0f2fe" stroke="#0f4c81" stroke-width="3"/>
+      <rect x="41.5" y="42" width="27" height="34" rx="3" fill="#38bdf8" fill-opacity="0.78"/>
+
+      <!-- تدريج القياس -->
+      <line x1="42" y1="36" x2="49" y2="36" stroke="#0f2c59" stroke-width="2" stroke-linecap="round"/>
+      <line x1="42" y1="45" x2="47" y2="45" stroke="#0f2c59" stroke-width="2" stroke-linecap="round"/>
+      <line x1="42" y1="54" x2="49" y2="54" stroke="#0f2c59" stroke-width="2" stroke-linecap="round"/>
+      <line x1="42" y1="63" x2="47" y2="63" stroke="#0f2c59" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- عيون وابتسامة لطيفة على جسم السرنجة -->
+      <circle cx="58" cy="46" r="3.2" fill="#0f2c59"/>
+      <circle cx="64" cy="46" r="3.2" fill="#0f2c59"/>
+      <circle cx="59" cy="45" r="1.1" fill="#ffffff"/>
+      <circle cx="65" cy="45" r="1.1" fill="#ffffff"/>
+      <path d="M58.5 53.5C60 56 62.5 56 64 53.5" stroke="#0f2c59" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- المكبس السفلي -->
+      <rect x="49" y="78" width="14" height="18" fill="#cbd5e1" stroke="#0f4c81" stroke-width="2.8"/>
+      <rect x="43" y="96" width="26" height="6" rx="3" fill="#0f4c81" stroke="#0f2c59" stroke-width="2"/>
+    </g>
+  </svg>
+</div>
+<!-- [Cura Care] نهاية كود HTML الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي -->
 <!-- [Cura Care] نهاية كود HTML الخاص باللوح الزجاجي وقائمة الخدمات - قسم خدمات التمريض المنزلي -->
 <!--
       <div class="grid-3">
@@ -2223,5 +2353,91 @@
 })();
 </script>
 <!-- [Cura Care] نهاية كود JavaScript الخاص بالسحب التلقائي عند التمرير - قسم خدمات التمريض المنزلي -->
+  <!-- [Cura Care] بداية كود JavaScript الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي -->
+<script>
+(function () {
+  function initSyringeGuide() {
+    const heroCard = document.querySelector(".cc-nursing-hero-card");
+    const showcase = document.querySelector(".cc-nursing-showcase");
+    const syringe = document.querySelector(".cc-syringe-guide");
+    if (!heroCard || !syringe) return;
+
+    let triggered = false;
+    let fadeTimer = null;
+    let hideTimer = null;
+
+    const dismissSyringe = () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(hideTimer);
+      syringe.classList.remove("is-swiping");
+      syringe.classList.add("is-fading");
+      hideTimer = setTimeout(() => {
+        syringe.classList.remove("is-active", "is-fading");
+      }, 480);
+    };
+
+    // لو المستخدم لمس الكارت أو سحب السلايدر، تختفي بهدوء فوراً دون إعاقة التفاعل
+    heroCard.addEventListener("pointerdown", dismissSyringe, { passive: true });
+    heroCard.addEventListener("touchstart", dismissSyringe, { passive: true });
+    if (showcase) {
+      showcase.addEventListener("scroll", dismissSyringe, { passive: true });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !triggered) {
+            triggered = true;
+            observer.disconnect();
+
+            // 1. دخول السرنجة والفقاعة من الجنب
+            requestAnimationFrame(() => {
+              syringe.classList.add("is-active");
+            });
+
+            // 2. بدء حركة السحب الخفيفة رايحة جاية بعد الدخول مباشرة
+            setTimeout(() => {
+              if (!syringe.classList.contains("is-fading")) {
+                syringe.classList.add("is-swiping");
+              }
+            }, 350);
+
+            // 3. سحبة خفيفة متزامنة مع السلايدر على الموبايل إذا أمكن
+            if (showcase && window.innerWidth <= 900 && showcase.scrollWidth > showcase.clientWidth + 15) {
+              setTimeout(() => {
+                if (syringe.classList.contains("is-fading")) return;
+                const maxScroll = showcase.scrollWidth - showcase.clientWidth;
+                const step = Math.min(75, maxScroll);
+                const targetLeft = getComputedStyle(showcase).direction === "rtl" ? -step : step;
+                showcase.scrollTo({ left: targetLeft, behavior: "smooth" });
+
+                setTimeout(() => {
+                  if (syringe.classList.contains("is-fading")) return;
+                  showcase.scrollTo({ left: 0, behavior: "smooth" });
+                }, 650);
+              }, 550);
+            }
+
+            // 4. اختفاء تلقائي هادئ بعد حوالي 4.5 ثانية
+            fadeTimer = setTimeout(() => {
+              dismissSyringe();
+            }, 4500);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(heroCard);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSyringeGuide);
+  } else {
+    initSyringeGuide();
+  }
+})();
+</script>
+<!-- [Cura Care] نهاية كود JavaScript الخاص بالسرنجة التفاعلية - قسم خدمات التمريض المنزلي -->
 </body>
 </html>
