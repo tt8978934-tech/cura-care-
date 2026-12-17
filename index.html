@@ -1147,7 +1147,8 @@
   vertical-align: baseline;
   box-shadow: 0 4px 12px rgba(15, 44, 89, 0.08);
 }
-  .cc-nursing-showcase {
+/* [Cura Care] بداية كود CSS الخاص باللوح الزجاجي وقائمة الخدمات - قسم خدمات التمريض المنزلي */
+.cc-nursing-showcase {
   display: grid;
   grid-template-columns: minmax(320px, 1.05fr) minmax(340px, 1.25fr);
   grid-column: 1 / -1;
@@ -1158,7 +1159,6 @@
   margin-bottom: 28px;
 }
 
-/* بطاقة الصورة واللوح الزجاجي الأكثر شفافية */
 .cc-nursing-hero-card {
   position: relative;
   min-height: 410px;
@@ -1200,7 +1200,7 @@
   font-size: 11.5px;
   font-weight: 700;
   color: #0f4c81;
-  background: rgba(224, 242, 254, 0.72);
+  background: rgba(224, 242, 254, 0.78);
   padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 8px;
@@ -1245,25 +1245,44 @@
   background: linear-gradient(135deg, #0b3b66, #15528a);
 }
 
-/* بطاقة الخدمات التمريضية */
 .cc-nursing-services-card {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 22px;
-  padding: 24px 26px;
-  border: 1px solid rgba(15, 44, 89, 0.1);
+  padding: 22px 24px;
+  border: 1px solid rgba(15, 44, 89, 0.12);
   box-shadow: 0 14px 34px rgba(15, 44, 89, 0.08);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
+.cc-nursing-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 .cc-nursing-services-heading {
-  margin: 0 0 16px;
-  font-size: 20px;
+  margin: 0;
+  font-size: 19px;
   font-weight: 800;
   color: #0f2c59;
+  line-height: 1.35;
+}
+
+.cc-swipe-hint {
+  display: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f4c81;
+  background: rgba(29, 99, 165, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .cc-nursing-services-list {
@@ -1272,32 +1291,37 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 16px;
+  gap: 11px 16px;
 }
 
 .cc-nursing-services-list li {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13.8px;
+  font-size: 13.5px;
   line-height: 1.45;
-  color: #1f2937;
+  color: #1e293b;
   font-weight: 600;
 }
 
 .cc-srv-icon {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(29, 99, 165, 0.1);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(15, 76, 129, 0.12), rgba(29, 99, 165, 0.06));
+  border: 1px solid rgba(29, 99, 165, 0.18);
+  color: #0f4c81;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
 }
 
-/* على الموبايل: السلايدين جنب بعض مع تمرير جانبي سلس */
+.cc-srv-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
 @media (max-width: 900px) {
   .cc-nursing-showcase {
     display: flex;
@@ -1306,28 +1330,31 @@
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     gap: 14px;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
     -webkit-overflow-scrolling: touch;
   }
 
   .cc-nursing-hero-card,
   .cc-nursing-services-card {
-    flex: 0 0 88%;
-    min-width: 88%;
+    flex: 0 0 90%;
+    min-width: 90%;
     scroll-snap-align: start;
   }
 
   .cc-nursing-hero-card {
-    min-height: 330px;
+    min-height: 340px;
+  }
+
+  .cc-swipe-hint {
+    display: inline-flex;
   }
 
   .cc-nursing-services-list {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 9px;
   }
 }
-
-
+/* [Cura Care] نهاية كود CSS الخاص باللوح الزجاجي وقائمة الخدمات - قسم خدمات التمريض المنزلي */
   </style>
 </head>
 <body>
@@ -1415,8 +1442,9 @@
         <h2>خدماتنا الأساسية</h2>
         <p>نقدم رعاية طبية وتمريضية وتأهيلية متكاملة داخل المنزل وفق طبيعة كل حالة ومتطلبات الأسرة على مدار الساعة.</p>
       </div>
-    <div class="cc-nursing-showcase" dir="rtl">
-  <!-- السلايد الأول / يمين الشاشة: صورة الخلفية + اللوح الزجاجي الشفاف + زر الحجز -->
+ <!-- [Cura Care] بداية كود HTML الخاص باللوح الزجاجي وقائمة الخدمات - قسم خدمات التمريض المنزلي -->
+<div class="cc-nursing-showcase" dir="rtl">
+  <!-- السلايد الأول: صورة الخلفية + اللوح الزجاجي الشفاف + زر الحجز -->
   <div class="cc-nursing-hero-card">
     <img
       src="photo_6_2026-12-11_12-05-44.jpg"
@@ -1440,46 +1468,108 @@
     </div>
   </div>
 
-  <!-- السلايد الثاني / يسار الشاشة: قائمة الخدمات التمريضية المقدمة بالمنزل -->
+  <!-- السلايد الثاني: قائمة الخدمات التمريضية المقدمة بالمنزل -->
   <div class="cc-nursing-services-card">
-    <h3 class="cc-nursing-services-heading">الخدمات التمريضية المقدمة بالمنزل</h3>
+    <div class="cc-nursing-card-head">
+      <h3 class="cc-nursing-services-heading">الخدمات التمريضية المقدمة بالمنزل</h3>
+      <span class="cc-swipe-hint" aria-hidden="true">اسحب ←</span>
+    </div>
 
     <ul class="cc-nursing-services-list">
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">🩺</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+            <circle cx="20" cy="10" r="2"/>
+          </svg>
+        </span>
         <span>قياس الضغط والسكر وضربات القلب والحرارة</span>
       </li>
+
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">🩹</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.6 13.4 10.6 5.4a2 2 0 0 0-2.8 0l-2.4 2.4a2 2 0 0 0 0 2.8l8 8a2 2 0 0 0 2.8 0l2.4-2.4a2 2 0 0 0 0-2.8Z"/>
+            <path d="m7.5 10.5 6 6"/>
+            <circle cx="11" cy="11" r="0.6" fill="currentColor"/>
+            <circle cx="13" cy="13" r="0.6" fill="currentColor"/>
+          </svg>
+        </span>
         <span>تغيير على جميع الجروح</span>
       </li>
+
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">💉</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 2 4 4"/>
+            <path d="m17 7 3-3"/>
+            <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/>
+            <path d="m9 11 4 4"/>
+            <path d="m5 19-3 3"/>
+            <path d="m14 4 6 6"/>
+          </svg>
+        </span>
         <span>إعطاء الحقن وتركيب المحاليل</span>
       </li>
+
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">🏥</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"/>
+            <path d="M12 8v8"/>
+            <path d="M8 12h8"/>
+          </svg>
+        </span>
         <span>رعاية ما بعد العمليات الجراحية</span>
       </li>
+
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">👴</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
         <span>الرعاية الكاملة والشاملة لكبار السن</span>
       </li>
+
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">💊</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="m9 14 2 2 4-4"/>
+          </svg>
+        </span>
         <span>متابعة الأدوية والبرامج العلاجية</span>
       </li>
+
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">❤️‍🩹</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </span>
         <span>رعاية الحالات الحرجة والمزمنة</span>
       </li>
+
       <li>
-        <span class="cc-srv-icon" aria-hidden="true">🛏️</span>
+        <span class="cc-srv-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15v5"/>
+            <path d="M22 15v5"/>
+            <path d="M2 18h20"/>
+            <path d="M6 12h12a2 2 0 0 1 2 2v1H4v-1a2 2 0 0 1 2-2Z"/>
+            <circle cx="7.5" cy="9.5" r="2"/>
+          </svg>
+        </span>
         <span>متابعة وعلاج قرح الفراش</span>
       </li>
     </ul>
   </div>
 </div>
+<!-- [Cura Care] نهاية كود HTML الخاص باللوح الزجاجي وقائمة الخدمات - قسم خدمات التمريض المنزلي -->
 <!--
       <div class="grid-3">
         <div class="card reveal">
@@ -2076,6 +2166,62 @@
     );
   });
 })();
+    
   </script>
+  <!-- [Cura Care] بداية كود JavaScript الخاص بالسحب التلقائي عند التمرير - قسم خدمات التمريض المنزلي -->
+<script>
+(function () {
+  const showcase = document.querySelector(".cc-nursing-showcase");
+  if (!showcase) return;
+
+  let peeked = false;
+  let userInteracted = false;
+
+  const stopPeek = () => {
+    userInteracted = true;
+  };
+
+  showcase.addEventListener("pointerdown", stopPeek, { passive: true });
+  showcase.addEventListener("touchstart", stopPeek, { passive: true });
+  showcase.addEventListener("wheel", stopPeek, { passive: true });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (
+          entry.isIntersecting &&
+          !peeked &&
+          !userInteracted &&
+          window.innerWidth <= 900 &&
+          showcase.scrollWidth > showcase.clientWidth + 20
+        ) {
+          peeked = true;
+          const peekDistance = Math.min(85, showcase.scrollWidth - showcase.clientWidth);
+
+          setTimeout(() => {
+            if (userInteracted) return;
+            showcase.scrollTo({
+              left: -peekDistance,
+              behavior: "smooth"
+            });
+
+            setTimeout(() => {
+              if (userInteracted) return;
+              showcase.scrollTo({
+                left: 0,
+                behavior: "smooth"
+              });
+            }, 650);
+          }, 350);
+        }
+      });
+    },
+    { threshold: 0.45 }
+  );
+
+  observer.observe(showcase);
+})();
+</script>
+<!-- [Cura Care] نهاية كود JavaScript الخاص بالسحب التلقائي عند التمرير - قسم خدمات التمريض المنزلي -->
 </body>
 </html>
