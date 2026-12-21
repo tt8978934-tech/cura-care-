@@ -3268,55 +3268,7 @@
 }
 /* [Cura Care] نهاية كود CSS الخاص باللوح الزجاجي والقائمة - قسم العلاج الطبيعي والتغذية العلاجية */
 
-/* [Cura Care] بداية كود CSS - شفافية الموبايل ودمج الفيديو والسماعة */
-@media (max-width: 900px) {
-  .cc-glass-hero-container,
-  .cc-glass-card,
-  [class*="glass-overlay"] {
-    background: rgba(255, 255, 255, 0.32) !important;
-    backdrop-filter: blur(8px) saturate(135%) !important;
-    -webkit-backdrop-filter: blur(8px) saturate(135%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.55) !important;
-  }
-}
 
-.cc-glass-anim-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(15, 76, 129, 0.12);
-  color: #0f4c81;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.cc-stethoscope-anim {
-  width: 20px;
-  height: 20px;
-  transform-origin: center;
-  animation: ccStethPulse 2.4s ease-in-out infinite;
-}
-
-@keyframes ccStethPulse {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.12) rotate(-4deg); }
-}
-
-.cc-doctor-blend-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mix-blend-mode: multiply;
-  opacity: 0.28;
-  z-index: 0;
-  pointer-events: none;
-}
-/* [Cura Care] نهاية كود CSS - شفافية الموبايل ودمج الفيديو والسماعة */
     
     /* [Cura Care] بداية كود CSS - دمج فيديو الطبيب خلف الهيرو */
 .cc-glass-hero {
@@ -3347,6 +3299,44 @@
   }
 }
 /* [Cura Care] نهاية كود CSS - دمج فيديو الطبيب خلف الهيرو */
+
+/* [Cura Care] بداية كود CSS - وضوح الفيديو داخل اللوح الزجاجي */
+.cc-glass-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-glass-card > :not(.cc-doctor-blend-video) {
+  position: relative;
+  z-index: 2;
+}
+
+.cc-glass-card .cc-doctor-blend-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .cc-glass-hero-container,
+  .cc-glass-card {
+    background: rgba(255, 255, 255, 0.52) !important;
+    backdrop-filter: blur(8px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(135%) !important;
+  }
+
+  .cc-glass-card .cc-doctor-blend-video {
+    opacity: 0.35;
+  }
+}
+/* [Cura Care] نهاية كود CSS - وضوح الفيديو داخل اللوح الزجاجي */
+    
   </style>
 </head>
 <body>
@@ -3382,6 +3372,10 @@
     alt="فريق Cura Care للرعاية الطبية والتمريضية المنزلية"
     class="cc-glass-hero-bg"
   />
+  
+  <div class="cc-glass-hero-container">
+    <div class="cc-glass-card">
+      <div class="cc-glass-top">✦ رعاية طبية وتمريضية متكاملة في منزلك (24ساعة )</div>
 <!-- [Cura Care] بداية كود HTML - طبقة فيديو الطبيب المدمج خلف الهيرو -->
 <video
   class="cc-doctor-blend-video"
@@ -3394,10 +3388,6 @@
   aria-hidden="true"
 ></video>
 <!-- [Cura Care] نهاية كود HTML - طبقة فيديو الطبيب المدمج خلف الهيرو -->
-  
-  <div class="cc-glass-hero-container">
-    <div class="cc-glass-card">
-      <div class="cc-glass-top">✦ رعاية طبية وتمريضية متكاملة في منزلك (24ساعة )</div>
 
 
       
