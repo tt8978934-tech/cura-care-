@@ -3270,35 +3270,7 @@
 
 
     
-    /* [Cura Care] بداية كود CSS - دمج فيديو الطبيب خلف الهيرو */
-.cc-glass-hero {
-  position: relative;
-  overflow: hidden;
-}
 
-.cc-glass-hero-container {
-  position: relative;
-  z-index: 2;
-}
-
-.cc-doctor-blend-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mix-blend-mode: multiply;
-  opacity: 0.22;
-  z-index: 1;
-  pointer-events: none;
-}
-
-@media (max-width: 900px) {
-  .cc-doctor-blend-video {
-    opacity: 0.14;
-  }
-}
-/* [Cura Care] نهاية كود CSS - دمج فيديو الطبيب خلف الهيرو */
 
 /* [Cura Care] بداية كود CSS - وضوح الفيديو داخل اللوح الزجاجي */
 .cc-glass-card {
@@ -3336,6 +3308,62 @@
   }
 }
 /* [Cura Care] نهاية كود CSS - وضوح الفيديو داخل اللوح الزجاجي */
+
+/* [Cura Care] بداية كود CSS - تبديل خلفية الهيرو بالفيديو ودمج الصورة داخل اللوح الزجاجي */
+.cc-glass-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-glass-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.cc-glass-hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+.cc-glass-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.cc-glass-card > :not(.cc-doctor-blend-img) {
+  position: relative;
+  z-index: 2;
+}
+
+.cc-glass-card .cc-doctor-blend-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .cc-glass-hero-container,
+  .cc-glass-card {
+    background: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(8px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(8px) saturate(135%) !important;
+  }
+
+  .cc-glass-card .cc-doctor-blend-img {
+    opacity: 0.14;
+  }
+}
+/* [Cura Care] نهاية كود CSS - تبديل خلفية الهيرو بالفيديو ودمج الصورة داخل اللوح الزجاجي */
     
   </style>
 </head>
@@ -3367,19 +3395,9 @@
     </div>
   </header>
 <section class="cc-glass-hero" id="hero">
-  <img
-    src="hero-team.jpg"
-    alt="فريق Cura Care للرعاية الطبية والتمريضية المنزلية"
-    class="cc-glass-hero-bg"
-  />
-  
-  <div class="cc-glass-hero-container">
-    <div class="cc-glass-card">
-      <div class="cc-glass-top">✦ رعاية طبية وتمريضية متكاملة في منزلك (24ساعة )</div>
-<!-- [Cura Care] بداية كود HTML - طبقة فيديو الطبيب المدمج خلف الهيرو -->
-<video
-  class="cc-doctor-blend-video"
+ <video
   src="49811-458438860.mp4"
+  class="cc-glass-hero-bg"
   autoplay
   muted
   loop
@@ -3387,7 +3405,15 @@
   preload="metadata"
   aria-hidden="true"
 ></video>
-<!-- [Cura Care] نهاية كود HTML - طبقة فيديو الطبيب المدمج خلف الهيرو -->
+  
+  <div class="cc-glass-hero-container">
+    <div class="cc-glass-card">
+      <div class="cc-glass-top">✦ رعاية طبية وتمريضية متكاملة في منزلك (24ساعة )</div>
+<img
+  src="hero-team.jpg"
+  alt="فريق Cura Care للرعاية الطبية والتمريضية المنزلية"
+  class="cc-doctor-blend-img"
+/>
 
 
       
