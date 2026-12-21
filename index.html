@@ -3364,6 +3364,69 @@
   }
 }
 /* [Cura Care] نهاية كود CSS - تبديل خلفية الهيرو بالفيديو ودمج الصورة داخل اللوح الزجاجي */
+
+/* [Cura Care] بداية كود CSS - تحريك فيديو الدكتور يساراً وتصغير اللوح الزجاجي والخط */
+.cc-glass-hero-bg {
+  object-position: 18% center !important;
+  transform: scale(1.04);
+}
+
+.cc-glass-card {
+  max-width: 540px;
+  padding: 24px 26px;
+}
+
+.cc-glass-title {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.3;
+}
+
+.cc-glass-subtitle,
+.cc-glass-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .cc-glass-hero {
+    min-height: auto;
+    padding-top: 195px;
+    padding-bottom: 18px;
+    align-items: flex-end;
+  }
+
+  .cc-glass-hero-bg {
+    object-position: 22% 18% !important;
+    transform: none;
+  }
+
+  .cc-glass-hero-container,
+  .cc-glass-card {
+    max-width: 94%;
+    margin: 0 auto;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78) !important;
+    backdrop-filter: blur(6px) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(125%) !important;
+  }
+
+  .cc-glass-title {
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+
+  .cc-glass-subtitle,
+  .cc-glass-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .cc-glass-card .cc-doctor-blend-img {
+    opacity: 0.08;
+  }
+}
+/* [Cura Care] نهاية كود CSS - تحريك فيديو الدكتور يساراً وتصغير اللوح الزجاجي والخط */
     
   </style>
 </head>
