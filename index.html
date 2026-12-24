@@ -3767,6 +3767,174 @@
   }
 }
 /* [Cura Care] نهاية كود CSS - تنسيق فوتر الموبايل (توسيط كيورا كير وجنب بعض من نحن والمنصات) */
+
+/* [Cura Care] بداية كود CSS - بكرة دائرية 3D مقفولة لمنظومة الخدمات */
+.cc-orbit-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 18px auto 10px;
+  padding: 18px 12px 58px;
+  perspective: 1200px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.cc-orbit-stage {
+  position: relative;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.cc-orbit-item {
+  position: absolute;
+  width: min(310px, 74vw);
+  min-height: 225px;
+  padding: 22px 20px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 44, 89, 0.14);
+  box-shadow: 0 18px 40px rgba(9, 29, 54, 0.12);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    filter 0.45s ease,
+    box-shadow 0.45s ease;
+  cursor: pointer;
+  user-select: none;
+  will-change: transform, opacity;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cc-orbit-item[data-pos="0"] {
+  z-index: 5;
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 0, 90px) scale(1.04);
+  border-color: rgba(23, 162, 152, 0.55);
+  box-shadow: 0 26px 56px rgba(9, 29, 54, 0.2);
+}
+
+.cc-orbit-item[data-pos="-1"] {
+  z-index: 3;
+  opacity: 0.72;
+  filter: blur(0.4px) saturate(0.85);
+  transform: translate3d(min(255px, 44vw), 14px, -60px) scale(0.82) rotateY(-14deg);
+}
+
+.cc-orbit-item[data-pos="1"] {
+  z-index: 3;
+  opacity: 0.72;
+  filter: blur(0.4px) saturate(0.85);
+  transform: translate3d(calc(min(255px, 44vw) * -1), 14px, -60px) scale(0.82) rotateY(14deg);
+}
+
+.cc-orbit-item[data-pos="-2"] {
+  z-index: 2;
+  opacity: 0.34;
+  filter: blur(1.2px) saturate(0.7);
+  transform: translate3d(min(390px, 64vw), 28px, -170px) scale(0.66) rotateY(-22deg);
+}
+
+.cc-orbit-item[data-pos="2"] {
+  z-index: 2;
+  opacity: 0.34;
+  filter: blur(1.2px) saturate(0.7);
+  transform: translate3d(calc(min(390px, 64vw) * -1), 28px, -170px) scale(0.66) rotateY(22deg);
+}
+
+.cc-orbit-item[data-pos="hidden"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 36px, -260px) scale(0.5);
+}
+
+.cc-orbit-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
+
+.cc-orbit-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 44, 89, 0.18);
+  background: #ffffff;
+  color: #0e2d54;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(9, 29, 54, 0.12);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cc-orbit-btn:hover {
+  background: #e9f7f5;
+  transform: scale(1.06);
+}
+
+.cc-orbit-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cc-orbit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 44, 89, 0.22);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.cc-orbit-dot.is-active {
+  width: 22px;
+  background: #17a298;
+}
+
+@media (max-width: 768px) {
+  .cc-orbit-stage {
+    height: 265px;
+  }
+
+  .cc-orbit-item {
+    width: min(265px, 68vw);
+    min-height: 205px;
+    padding: 18px 16px;
+    border-radius: 28px;
+  }
+
+  .cc-orbit-item[data-pos="-1"] {
+    transform: translate3d(44vw, 12px, -70px) scale(0.76) rotateY(-14deg);
+  }
+
+  .cc-orbit-item[data-pos="1"] {
+    transform: translate3d(-44vw, 12px, -70px) scale(0.76) rotateY(14deg);
+  }
+
+  .cc-orbit-item[data-pos="-2"],
+  .cc-orbit-item[data-pos="2"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* [Cura Care] نهاية كود CSS - بكرة دائرية 3D مقفولة لمنظومة الخدمات */
     
   </style>
 </head>
@@ -6753,6 +6921,151 @@
   })();
 </script>
 <!-- [Cura Care] نهاية كود JS - إظهار الفوتر بنعومة عند الوصول لآخر الصفحة -->
+
+<!-- [Cura Care] بداية كود JS - تشغيل البكرة الدائرية المقفولة بالسحب والأزرار -->
+<script>
+  (function () {
+    const heading = Array.from(document.querySelectorAll("h1, h2, h3")).find((el) =>
+      el.textContent && el.textContent.includes("منظومة طبية متكاملة")
+    );
+    if (!heading) return;
+
+    const section = heading.closest("section") || heading.parentElement;
+    if (!section || section.querySelector(".cc-orbit-wrap")) return;
+
+    // البحث عن حاوية الكروت المتراصة داخل القسم
+    const candidates = Array.from(section.querySelectorAll("div")).filter((el) => {
+      const children = Array.from(el.children).filter((c) => c.offsetHeight > 90);
+      return children.length >= 3 && el.offsetHeight < 520;
+    });
+
+    const track = candidates[0];
+    if (!track) return;
+
+    const cards = Array.from(track.children).filter((c) => c.offsetHeight > 90);
+    if (cards.length < 3) return;
+
+    const wrap = document.createElement("div");
+    wrap.className = "cc-orbit-wrap";
+
+    const stage = document.createElement("div");
+    stage.className = "cc-orbit-stage";
+
+    cards.forEach((card) => {
+      card.classList.add("cc-orbit-item");
+      stage.appendChild(card);
+    });
+
+    const controls = document.createElement("div");
+    controls.className = "cc-orbit-controls";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "cc-orbit-btn";
+    prevBtn.setAttribute("aria-label", "السابق");
+    prevBtn.textContent = "›";
+
+    const dotsWrap = document.createElement("div");
+    dotsWrap.className = "cc-orbit-dots";
+
+    const dots = cards.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "cc-orbit-dot";
+      dot.setAttribute("aria-label", `اللوح ${i + 1}`);
+      dot.addEventListener("click", () => {
+        activeIndex = i;
+        renderOrbit();
+      });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "cc-orbit-btn";
+    nextBtn.setAttribute("aria-label", "التالي");
+    nextBtn.textContent = "‹";
+
+    controls.append(prevBtn, dotsWrap, nextBtn);
+    wrap.append(stage, controls);
+
+    track.replaceWith(wrap);
+
+    let activeIndex = 0;
+    const total = cards.length;
+
+    function shortestOffset(index, current, len) {
+      let diff = index - current;
+      const half = Math.floor(len / 2);
+      if (diff > half) diff -= len;
+      if (diff < -half) diff += len;
+      return diff;
+    }
+
+    function renderOrbit() {
+      cards.forEach((card, i) => {
+        const offset = shortestOffset(i, activeIndex, total);
+        if (Math.abs(offset) <= 2) {
+          card.setAttribute("data-pos", String(offset));
+        } else {
+          card.setAttribute("data-pos", "hidden");
+        }
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === activeIndex);
+      });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      activeIndex = (activeIndex - 1 + total) % total;
+      renderOrbit();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      activeIndex = (activeIndex + 1) % total;
+      renderOrbit();
+    });
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", (e) => {
+        if (i !== activeIndex) {
+          e.preventDefault();
+          e.stopPropagation();
+          activeIndex = i;
+          renderOrbit();
+        }
+      }, true);
+    });
+
+    // سحب بالإصبع أو الماوس (Swipe / Drag)
+    let startX = 0;
+    let dragging = false;
+
+    stage.addEventListener("pointerdown", (e) => {
+      startX = e.clientX;
+      dragging = true;
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 36) {
+        if (dx < 0) {
+          activeIndex = (activeIndex + 1) % total;
+        } else {
+          activeIndex = (activeIndex - 1 + total) % total;
+        }
+        renderOrbit();
+      }
+    });
+
+    renderOrbit();
+  })();
+</script>
+<!-- [Cura Care] نهاية كود JS - تشغيل البكرة الدائرية المقفولة بالسحب والأزرار -->
   
 </body>
 </html>
