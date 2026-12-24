@@ -4342,6 +4342,176 @@ body {
   }
 }
 /* [Cura Care] نهاية كود CSS - حبس البكرة داخل فريم الصفحة وضغط الكارت على قد الكلام */
+
+    /* [Cura Care] بداية كود CSS - زر واتساب عائم دائري مضيء بشعار الشركة */
+.cc-wa-float-wrap {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  direction: rtl;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cc-wa-float-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #15335d 0%, #1d5d8c 60%, #35a8d4 100%);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow:
+    0 10px 26px rgba(21, 51, 93, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cc-wa-float-btn {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #15335d 0%, #35a8d4 55%, #25d366 100%);
+  box-shadow:
+    0 0 0 4px rgba(53, 168, 212, 0.2),
+    0 12px 28px rgba(21, 51, 93, 0.35),
+    0 0 22px rgba(53, 168, 212, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: ccFloatGlow 2.8s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.cc-wa-float-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #ffffff;
+  display: block;
+}
+
+/* نقطة خضراء نشط طول الوقت */
+.cc-wa-online-dot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+}
+
+.cc-wa-online-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(34, 197, 94, 0.65);
+  animation: ccDotPulse 1.8s ease-out infinite;
+}
+
+.cc-wa-float-wrap:hover .cc-wa-float-btn {
+  transform: scale(1.07);
+}
+
+.cc-wa-float-wrap:hover .cc-wa-float-pill {
+  transform: translateX(3px);
+  box-shadow:
+    0 14px 30px rgba(21, 51, 93, 0.34),
+    0 0 18px rgba(53, 168, 212, 0.35);
+}
+
+@keyframes ccFloatGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 4px rgba(53, 168, 212, 0.22),
+      0 12px 26px rgba(21, 51, 93, 0.32),
+      0 0 18px rgba(53, 168, 212, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(53, 168, 212, 0.12),
+      0 14px 32px rgba(21, 51, 93, 0.42),
+      0 0 30px rgba(53, 168, 212, 0.72);
+  }
+}
+
+@keyframes ccDotPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .cc-wa-float-wrap {
+    bottom: 14px;
+    left: 12px;
+    gap: 7px;
+  }
+
+  .cc-wa-float-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cc-wa-online-dot {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+  }
+
+  .cc-wa-float-pill {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-wa-float-btn,
+  .cc-wa-online-dot::after {
+    animation: none !important;
+  }
+}
+/* [Cura Care] نهاية كود CSS - زر واتساب عائم دائري مضيء بشعار الشركة */
+
+    /* [Cura Care] بداية كود CSS - سحب الزر العائم في أي مكان بالصفحة */
+.cc-wa-float-wrap {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cc-wa-float-wrap.is-dragging {
+  cursor: grabbing;
+  transition: none !important;
+}
+
+.cc-wa-float-wrap.is-dragging .cc-wa-float-btn,
+.cc-wa-float-wrap.is-dragging .cc-wa-float-pill {
+  transition: none !important;
+  transform: scale(1.05);
+}
+/* [Cura Care] نهاية كود CSS - سحب الزر العائم في أي مكان بالصفحة */
     
   </style>
 </head>
@@ -5967,6 +6137,22 @@ body {
 </footer>
 <!-- [Cura Care] نهاية كود HTML - فوتر المنصات الرسمية ومن نحن والتواصل المباشر -->
 
+<!-- [Cura Care] بداية كود HTML - زر واتساب عائم بشعار Cura Care -->
+<a
+  class="cc-wa-float-wrap"
+  href="https://wa.me/201026207923?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Cura%20Care%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="طلب رعاية منزلية عبر واتساب"
+>
+  <span class="cc-wa-float-btn">
+    <img src="logo.png.jpg" alt="شعار Cura Care" />
+    <span class="cc-wa-online-dot" aria-hidden="true"></span>
+  </span>
+  <span class="cc-wa-float-pill">طلب رعاية منزلية</span>
+</a>
+<!-- [Cura Care] نهاية كود HTML - زر واتساب عائم بشعار Cura Care -->
+  
   <script>
     (function () {
       // Mobile Menu Toggle
@@ -7523,6 +7709,113 @@ body {
   })();
 </script>
 <!-- [Cura Care] نهاية كود JS - إضافة رمز ولون متناسق وتصغير فريم الكلام في البكرة -->
+
+  <!-- [Cura Care] بداية كود JS - تحريك الزر العائم بحرية وحفظ مكانه -->
+<script>
+  (function () {
+    const wrap = document.querySelector(".cc-wa-float-wrap");
+    if (!wrap) return;
+
+    const STORAGE_KEY = "cc_wa_float_pos_v1";
+    const margin = 10;
+
+    function clampPos(left, top) {
+      const rect = wrap.getBoundingClientRect();
+      const w = rect.width || 160;
+      const h = rect.height || 58;
+      const maxLeft = Math.max(margin, window.innerWidth - w - margin);
+      const maxTop = Math.max(margin, window.innerHeight - h - margin);
+      return {
+        left: Math.min(Math.max(margin, left), maxLeft),
+        top: Math.min(Math.max(margin, top), maxTop)
+      };
+    }
+
+    function applyPos(left, top) {
+      wrap.style.left = `${left}px`;
+      wrap.style.top = `${top}px`;
+      wrap.style.right = "auto";
+      wrap.style.bottom = "auto";
+    }
+
+    // استرجاع آخر مكان حفظه الزائر
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && typeof saved.left === "number" && typeof saved.top === "number") {
+        const pos = clampPos(saved.left, saved.top);
+        applyPos(pos.left, pos.top);
+      }
+    } catch (_) {}
+
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let origLeft = 0;
+    let origTop = 0;
+
+    wrap.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      const rect = wrap.getBoundingClientRect();
+      origLeft = rect.left;
+      origTop = rect.top;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragging = true;
+      moved = false;
+      wrap.setPointerCapture?.(e.pointerId);
+    });
+
+    wrap.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+
+      moved = true;
+      wrap.classList.add("is-dragging");
+      const pos = clampPos(origLeft + dx, origTop + dy);
+      applyPos(pos.left, pos.top);
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      wrap.classList.remove("is-dragging");
+      wrap.releasePointerCapture?.(e.pointerId);
+
+      if (moved) {
+        const rect = wrap.getBoundingClientRect();
+        const pos = clampPos(rect.left, rect.top);
+        applyPos(pos.left, pos.top);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(pos));
+        } catch (_) {}
+      }
+    }
+
+    wrap.addEventListener("pointerup", endDrag);
+    wrap.addEventListener("pointercancel", endDrag);
+
+    // منع فتح الواتساب لو المستخدم كان بيسحب الزر
+    wrap.addEventListener("click", (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        setTimeout(() => { moved = false; }, 50);
+      }
+    }, true);
+
+    // إبقاء الزر داخل الشاشة عند تغيير المقاس أو تدوير الموبايل
+    window.addEventListener("resize", () => {
+      if (!wrap.style.top) return;
+      const rect = wrap.getBoundingClientRect();
+      const pos = clampPos(rect.left, rect.top);
+      applyPos(pos.left, pos.top);
+    }, { passive: true });
+  })();
+</script>
+<!-- [Cura Care] نهاية كود JS - تحريك الزر العائم بحرية وحفظ مكانه -->
   
   
 </body>
