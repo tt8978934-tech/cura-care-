@@ -3935,6 +3935,107 @@
   }
 }
 /* [Cura Care] نهاية كود CSS - بكرة دائرية 3D مقفولة لمنظومة الخدمات */
+
+    /* [Cura Care] بداية كود CSS - ضغط ألواح البكرة وإزالة الفراغات وإظهار الخلفية في الموبايل */
+.cc-orbit-wrap {
+  max-width: 1040px !important;
+  padding: 10px 8px 54px !important;
+}
+
+.cc-orbit-stage {
+  height: 225px !important;
+}
+
+.cc-orbit-item,
+.cc-orbit-item[data-pos="0"],
+.cc-orbit-item[data-pos="-1"],
+.cc-orbit-item[data-pos="1"],
+.cc-orbit-item[data-pos="-2"],
+.cc-orbit-item[data-pos="2"] {
+  height: 185px !important;
+  min-height: 0 !important;
+  max-height: 195px !important;
+  padding: 14px 16px !important;
+  border-radius: 26px !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+}
+
+.cc-orbit-item > *,
+.cc-orbit-item * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+}
+
+.cc-orbit-item[data-pos="0"] {
+  width: min(300px, 78vw) !important;
+}
+
+.cc-orbit-item[data-pos="-1"],
+.cc-orbit-item[data-pos="1"] {
+  width: min(250px, 66vw) !important;
+}
+
+@media (max-width: 768px) {
+  .cc-orbit-stage {
+    height: 195px !important;
+  }
+
+  .cc-orbit-item,
+  .cc-orbit-item[data-pos="0"] {
+    width: 62vw !important;
+    max-width: 235px !important;
+    height: 158px !important;
+    min-height: 0 !important;
+    max-height: 162px !important;
+    padding: 12px 13px !important;
+    border-radius: 24px !important;
+    transform: translate3d(0, 0, 40px) scale(1) !important;
+  }
+
+  .cc-orbit-item[data-pos="-1"] {
+    display: flex !important;
+    opacity: 0.52 !important;
+    pointer-events: auto !important;
+    width: 46vw !important;
+    height: 138px !important;
+    transform: translate3d(38vw, 10px, -90px) scale(0.76) rotateY(-14deg) !important;
+  }
+
+  .cc-orbit-item[data-pos="1"] {
+    display: flex !important;
+    opacity: 0.52 !important;
+    pointer-events: auto !important;
+    width: 46vw !important;
+    height: 138px !important;
+    transform: translate3d(-38vw, 10px, -90px) scale(0.76) rotateY(14deg) !important;
+  }
+
+  .cc-orbit-item[data-pos="-2"],
+  .cc-orbit-item[data-pos="2"] {
+    display: none !important;
+  }
+
+  .cc-orbit-item h3,
+  .cc-orbit-item h4,
+  .cc-orbit-item .cc-card-title {
+    font-size: 0.96rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .cc-orbit-item p,
+  .cc-orbit-item span,
+  .cc-orbit-item small {
+    font-size: 0.74rem !important;
+    line-height: 1.3 !important;
+  }
+}
+/* [Cura Care] نهاية كود CSS - ضغط ألواح البكرة وإزالة الفراغات وإظهار الخلفية في الموبايل */
     
   </style>
 </head>
