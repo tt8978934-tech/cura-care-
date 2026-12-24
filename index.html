@@ -4512,6 +4512,55 @@ body {
   transform: scale(1.05);
 }
 /* [Cura Care] نهاية كود CSS - سحب الزر العائم في أي مكان بالصفحة */
+
+    /* [Cura Care] بداية كود CSS - حركة دخول وتفاعل ناعم لكل الألواح الزجاجية */
+.cc-glass-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.cc-glass-reveal.from-right {
+  transform: translate3d(28px, 14px, 0) scale(0.985);
+}
+
+.cc-glass-reveal.from-left {
+  transform: translate3d(-28px, 14px, 0) scale(0.985);
+}
+
+.cc-glass-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* لمسة ماوس أو إصبع ناعمة بعد الظهور */
+@media (hover: hover) {
+  .cc-glass-reveal.is-revealed:hover {
+    transform: translate3d(0, -4px, 0) scale(1.008);
+    box-shadow: 0 20px 44px rgba(14, 45, 84, 0.14);
+  }
+}
+
+.cc-glass-reveal.is-touching {
+  transform: translate3d(0, -2px, 0) scale(0.995) !important;
+  transition-duration: 0.18s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-glass-reveal,
+  .cc-glass-reveal.from-right,
+  .cc-glass-reveal.from-left {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/* [Cura Care] نهاية كود CSS - حركة دخول وتفاعل ناعم لكل الألواح الزجاجية */
     
   </style>
 </head>
@@ -7816,6 +7865,97 @@ body {
   })();
 </script>
 <!-- [Cura Care] نهاية كود JS - تحريك الزر العائم بحرية وحفظ مكانه -->
+
+  <!-- [Cura Care] بداية كود JS - تشغيل دخول الألواح الزجاجية بالسكرول واللمس -->
+<script>
+  (function () {
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    // استهداف صفوف/ألواح الخدمات والصور الزجاجية مع استثناء الفوتر والزر العائم والبكرة
+    const sectionRows = Array.from(document.querySelectorAll("section, .services-row, .service-card, .glass-card, .reveal"));
+    const cards = [];
+
+    document.querySelectorAll("section").forEach((sec) => {
+      if (sec.closest(".cc-footer-official") || sec.querySelector(".cc-orbit-wrap")) return;
+      const directPanels = Array.from(sec.children).filter((el) => {
+        if (el.classList.contains("cc-wa-float-wrap") || el.classList.contains("cc-footer-official")) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.height > 140 && rect.width > 220;
+      });
+
+      directPanels.forEach((panel) => {
+        const innerCards = Array.from(panel.children).filter((c) => {
+          const r = c.getBoundingClientRect();
+          return r.height > 140 && r.width > 200;
+        });
+        if (innerCards.length >= 2) {
+          innerCards.forEach((c, i) => cards.push({ el: c, side: i % 2 === 0 ? "right" : "left" }));
+        } else {
+          cards.push({ el: panel, side: "up" });
+        }
+      });
+    });
+
+    const uniqueCards = [];
+    const seen = new Set();
+    cards.forEach((item) => {
+      if (!seen.has(item.el) && !item.el.closest(".cc-orbit-wrap") && !item.el.closest(".cc-footer-official")) {
+        seen.add(item.el);
+        uniqueCards.push(item);
+      }
+    });
+
+    if (!uniqueCards.length) return;
+
+    uniqueCards.forEach(({ el, side }, idx) => {
+      el.classList.add("cc-glass-reveal");
+      if (side === "right") el.classList.add("from-right");
+      if (side === "left") el.classList.add("from-left");
+      el.style.transitionDelay = `${(idx % 2) * 110}ms`;
+
+      el.addEventListener("pointerdown", () => el.classList.add("is-touching"), { passive: true });
+      const clearTouch = () => el.classList.remove("is-touching");
+      el.addEventListener("pointerup", clearTouch, { passive: true });
+      el.addEventListener("pointercancel", clearTouch, { passive: true });
+      el.addEventListener("pointerleave", clearTouch, { passive: true });
+    });
+
+    const revealEl = (el) => {
+      el.classList.add("is-revealed");
+    };
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealEl(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -35px 0px" }
+      );
+      uniqueCards.forEach(({ el }) => io.observe(el));
+    } else {
+      uniqueCards.forEach(({ el }) => revealEl(el));
+    }
+
+    // أمان إضافي عند الوصول لنهاية الصفحة أو التحميل الأولي
+    const revealVisible = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      uniqueCards.forEach(({ el }) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.96) revealEl(el);
+      });
+    };
+
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    setTimeout(revealVisible, 350);
+  })();
+</script>
+<!-- [Cura Care] نهاية كود JS - تشغيل دخول الألواح الزجاجية بالسكرول واللمس -->
   
   
 </body>
