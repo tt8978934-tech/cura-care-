@@ -4561,6 +4561,54 @@ body {
   }
 }
 /* [Cura Care] نهاية كود CSS - حركة دخول وتفاعل ناعم لكل الألواح الزجاجية */
+
+    /* [Cura Care] بداية كود CSS - حركة فرد اللوح الزجاجي 3D كأنه رول بيتفتح */
+.cc-hero-unroll-ready {
+  opacity: 0;
+  transform-origin: right center;
+  clip-path: inset(0 0 0 100% round 28px);
+  transform: perspective(1100px) rotateY(-12deg) translate3d(18px, 0, 0) scale(0.98);
+  transition:
+    clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease;
+  will-change: clip-path, transform, opacity;
+}
+
+.cc-hero-unroll-ready.is-unrolled {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round 28px);
+  transform: perspective(1100px) rotateY(0deg) translate3d(0, 0, 0) scale(1);
+}
+
+/* على الموبايل: ينزل ويتفرد من فوق لتحت بحركة 3D ناعمة */
+@media (max-width: 768px) {
+  .cc-hero-unroll-ready {
+    transform-origin: top center;
+    clip-path: inset(0 0 100% 0 round 24px);
+    transform: perspective(900px) rotateX(-16deg) translate3d(0, -14px, 0) scale(0.985);
+    transition:
+      clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s ease;
+  }
+
+  .cc-hero-unroll-ready.is-unrolled {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 24px);
+    transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-hero-unroll-ready {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/* [Cura Care] نهاية كود CSS - حركة فرد اللوح الزجاجي 3D كأنه رول بيتفتح */
     
   </style>
 </head>
@@ -7956,6 +8004,59 @@ body {
   })();
 </script>
 <!-- [Cura Care] نهاية كود JS - تشغيل دخول الألواح الزجاجية بالسكرول واللمس -->
+
+  <!-- [Cura Care] بداية كود JS - تشغيل حركة فرد اللوح الزجاجي عند فتح الصفحة -->
+<script>
+  (function () {
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    function findHeroGlassCard() {
+      // البحث عن اللوح الزجاجي الذي يحتوي على العنوان الرئيسي في بداية الصفحة
+      const targetEl = Array.from(document.querySelectorAll("h1, h2, div, span, p")).find((el) =>
+        el.textContent && el.textContent.includes("راحتك وسلامتك أمانة في كيورا كير")
+      );
+      if (!targetEl) return null;
+
+      let node = targetEl;
+      while (node && node !== document.body) {
+        const cls = (node.className || "").toString();
+        if (
+          cls.includes("glass") ||
+          cls.includes("hero-card") ||
+          cls.includes("hero-content") ||
+          cls.includes("card")
+        ) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+      return targetEl.closest("div");
+    }
+
+    function runUnroll() {
+      const card = findHeroGlassCard();
+      if (!card || card.dataset.ccUnrollDone === "1") return;
+      card.dataset.ccUnrollDone = "1";
+
+      card.classList.add("cc-hero-unroll-ready");
+
+      // تأخير لحظي صغير جداً عشان المتصفح يرسم حالة البداية الأول ثم يفرد اللوح بنعومة
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          card.classList.add("is-unrolled");
+        }, 80);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", runUnroll);
+    } else {
+      runUnroll();
+    }
+  })();
+</script>
+<!-- [Cura Care] نهاية كود JS - تشغيل حركة فرد اللوح الزجاجي عند فتح الصفحة -->
   
   
 </body>
