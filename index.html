@@ -4248,6 +4248,100 @@
   }
 }
 /* [Cura Care] نهاية كود CSS - جعل اللوح الخارجي على قد الكلام ونقل أزرار البكرة للجانبين */
+
+    /* [Cura Care] بداية كود CSS - حبس البكرة داخل فريم الصفحة وضغط الكارت على قد الكلام */
+html,
+body {
+  overflow-x: clip !important;
+  max-width: 100% !important;
+}
+
+.cc-orbit-wrap {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 44px 30px !important;
+  overflow: hidden !important;
+  overflow-x: clip !important;
+  border-radius: 24px !important;
+}
+
+.cc-orbit-stage {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 148px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* إجبار اللوح الأساسي يصغر على قد الكلام والرمز بدون أي صندوق داخلي ظاهر */
+.cc-orbit-item,
+.cc-orbit-item[data-pos="0"],
+.cc-orbit-item[data-pos="-1"],
+.cc-orbit-item[data-pos="1"] {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: min(260px, 68vw) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 14px 18px !important;
+  border-radius: 24px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+.cc-orbit-frame {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+/* تقريب الألواح الجانبية للداخل عشان تفضل جوه إطار الصفحة في الموبايل */
+@media (max-width: 768px) {
+  .cc-orbit-wrap {
+    padding: 10px 38px 26px !important;
+    border-radius: 20px !important;
+  }
+
+  .cc-orbit-item[data-pos="-1"] {
+    transform: translate3d(26vw, 8px, -90px) scale(0.72) rotateY(-12deg) !important;
+    opacity: 0.42 !important;
+  }
+
+  .cc-orbit-item[data-pos="1"] {
+    transform: translate3d(-26vw, 8px, -90px) scale(0.72) rotateY(12deg) !important;
+    opacity: 0.42 !important;
+  }
+
+  .cc-orbit-item[data-pos="-2"],
+  .cc-orbit-item[data-pos="2"],
+  .cc-orbit-item[data-pos="hidden"] {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translate3d(0, 0, -240px) scale(0.5) !important;
+  }
+
+  .cc-orbit-btn[aria-label="السابق"] {
+    right: 4px !important;
+  }
+
+  .cc-orbit-btn[aria-label="التالي"] {
+    left: 4px !important;
+  }
+}
+/* [Cura Care] نهاية كود CSS - حبس البكرة داخل فريم الصفحة وضغط الكارت على قد الكلام */
     
   </style>
 </head>
