@@ -3476,21 +3476,24 @@
 }
 /* [Cura Care] نهاية كود CSS - تصغير الفيديو في الموبايل وظهوره أعلى اللوح الزجاجي */
 
-   /* [Cura Care] بداية كود CSS - فوتر المنصات الرسمية ومن نحن والتواصل المباشر */
+  /* [Cura Care] بداية كود CSS - فوتر احترافي بحواف ناعمة وعائمة */
 .cc-footer-official {
   direction: rtl;
-  background: linear-gradient(180deg, #0b2342 0%, #08182e 100%);
+  max-width: 1180px;
+  margin: 22px auto 28px;
+  padding: 36px 28px 22px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(56, 210, 194, 0.16), transparent 42%),
+    linear-gradient(160deg, #0e2d54 0%, #091d36 100%);
   color: #f4f8fc;
-  padding: 44px 20px 26px;
-  margin-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(8, 24, 46, 0.18);
 }
 
 .cc-footer-inner {
-  max-width: 1180px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1.15fr;
+  grid-template-columns: 1.35fr 0.9fr 1.2fr;
   gap: 28px;
   align-items: start;
 }
@@ -3505,10 +3508,11 @@
 .cc-footer-logo {
   width: 54px;
   height: 54px;
-  border-radius: 14px;
+  border-radius: 16px;
   object-fit: cover;
   background: #ffffff;
   padding: 3px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
   flex-shrink: 0;
 }
 
@@ -3520,13 +3524,13 @@
 
 .cc-footer-brand-sub {
   font-size: 0.85rem;
-  color: #b7cde6;
+  color: #c5dcf2;
 }
 
 .cc-footer-about-text {
   font-size: 0.92rem;
-  line-height: 1.7;
-  color: #d7e5f5;
+  line-height: 1.75;
+  color: #dce9f7;
   margin: 0 0 14px;
 }
 
@@ -3546,17 +3550,21 @@
 }
 
 .cc-footer-links a {
-  color: #d7e5f5;
+  color: #dce9f7;
   text-decoration: none;
   font-size: 0.92rem;
-  transition: color 0.2s ease, transform 0.2s ease;
+  border-radius: 10px;
+  padding: 4px 8px;
+  margin-right: -8px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
 .cc-footer-links a:hover {
-  color: #38d2c2;
+  color: #5eead4;
+  background: rgba(255, 255, 255, 0.06);
   transform: translateX(-3px);
 }
 
@@ -3570,8 +3578,8 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 11px 14px;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
@@ -3583,7 +3591,7 @@
 
 .cc-social-btn:hover {
   background: rgba(56, 210, 194, 0.18);
-  border-color: rgba(56, 210, 194, 0.55);
+  border-color: rgba(94, 234, 212, 0.55);
   transform: translateY(-2px);
 }
 
@@ -3605,7 +3613,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 13px;
+  padding: 9px 15px;
   border-radius: 999px;
   background: #17a298;
   color: #ffffff;
@@ -3620,22 +3628,50 @@
 }
 
 .cc-footer-bottom {
-  max-width: 1180px;
-  margin: 26px auto 0;
+  margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   text-align: center;
   font-size: 0.85rem;
-  color: #b7cde6;
+  color: #c5dcf2;
+}
+
+.cc-footer-official.cc-footer-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.cc-footer-official.cc-footer-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (max-width: 900px) {
+  .cc-footer-official {
+    width: calc(100% - 24px);
+    margin: 16px auto 22px;
+    padding: 24px 18px 18px;
+    border-radius: 22px;
+  }
+
   .cc-footer-inner {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
   }
 }
-/* [Cura Care] نهاية كود CSS - فوتر المنصات الرسمية ومن نحن والتواصل المباشر */
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-footer-official.cc-footer-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+/* [Cura Care] نهاية كود CSS - فوتر احترافي بحواف ناعمة وعائمة */
     
     /* [Cura Care] بداية كود CSS - دخول الفوتر من أسفل لأعلى عند الوصول للنهاية */
 .cc-footer-official.cc-footer-reveal {
