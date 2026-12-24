@@ -4036,6 +4036,92 @@
   }
 }
 /* [Cura Care] نهاية كود CSS - ضغط ألواح البكرة وإزالة الفراغات وإظهار الخلفية في الموبايل */
+
+/* [Cura Care] بداية كود CSS - هوية لونية متناسقة وتصغير فريم الكلام في المنتصف */
+.cc-orbit-item {
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 8px !important;
+  background: linear-gradient(165deg, #ffffff 0%, var(--cc-tint, #f4f9fc) 100%) !important;
+  border-color: var(--cc-border, rgba(14, 45, 84, 0.16)) !important;
+}
+
+.cc-orbit-item[data-pos="0"] {
+  border-color: var(--cc-accent, #17a298) !important;
+  box-shadow:
+    0 22px 48px rgba(9, 29, 54, 0.16),
+    0 0 0 2px color-mix(in srgb, var(--cc-accent, #17a298) 20%, transparent) !important;
+}
+
+/* تصغير المستطيل أو الفريم الداخلي على قد الكلام بالضبط */
+.cc-orbit-frame {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: fit-content !important;
+  max-width: 92% !important;
+  padding: 10px 14px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1px solid color-mix(in srgb, var(--cc-accent, #0e2d54) 18%, transparent) !important;
+  backdrop-filter: blur(4px);
+}
+
+.cc-orbit-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--cc-accent, #17a298) 14%, #ffffff);
+  color: var(--cc-accent, #0e2d54);
+  border: 1px solid color-mix(in srgb, var(--cc-accent, #17a298) 28%, transparent);
+  flex-shrink: 0;
+}
+
+.cc-orbit-icon-badge svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.cc-orbit-item > *,
+.cc-orbit-frame > * {
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+/* 6 درجات متناغمة مع هوية كيورا كير */
+.cc-orbit-item[data-theme="0"] { --cc-accent: #0e4a7a; --cc-tint: #eef6fc; --cc-border: rgba(14, 74, 122, 0.22); }
+.cc-orbit-item[data-theme="1"] { --cc-accent: #138a8a; --cc-tint: #edf9f8; --cc-border: rgba(19, 138, 138, 0.22); }
+.cc-orbit-item[data-theme="2"] { --cc-accent: #1c6ea4; --cc-tint: #eff7fc; --cc-border: rgba(28, 110, 164, 0.22); }
+.cc-orbit-item[data-theme="3"] { --cc-accent: #179b8e; --cc-tint: #eefaf8; --cc-border: rgba(23, 155, 142, 0.22); }
+.cc-orbit-item[data-theme="4"] { --cc-accent: #245b88; --cc-tint: #f0f5fa; --cc-border: rgba(36, 91, 136, 0.22); }
+.cc-orbit-item[data-theme="5"] { --cc-accent: #0f7688; --cc-tint: #edf8fa; --cc-border: rgba(15, 118, 136, 0.22); }
+
+@media (max-width: 768px) {
+  .cc-orbit-frame {
+    padding: 8px 11px !important;
+    border-radius: 15px !important;
+    gap: 5px !important;
+  }
+
+  .cc-orbit-icon-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 10px;
+  }
+
+  .cc-orbit-icon-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+/* [Cura Care] نهاية كود CSS - هوية لونية متناسقة وتصغير فريم الكلام في المنتصف */
     
   </style>
 </head>
@@ -7167,6 +7253,57 @@
   })();
 </script>
 <!-- [Cura Care] نهاية كود JS - تشغيل البكرة الدائرية المقفولة بالسحب والأزرار -->
+
+<!-- [Cura Care] بداية كود JS - إضافة رمز ولون متناسق وتصغير فريم الكلام في البكرة -->
+<script>
+  (function () {
+    const icons = [
+      // نبض / رعاية تمريضية
+      '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+      // أجهزة طبية
+      '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14h-4v-3H7v-4h3V7h4v3h3v4h-3v3z"/></svg>',
+      // تحاليل ومختبر
+      '<svg viewBox="0 0 24 24"><path d="M7 2v2h1v14a4 4 0 0 0 8 0V4h1V2H7zm7 16a2 2 0 0 1-4 0v-4h4v4zm0-6h-4V4h4v8z"/></svg>',
+      // أشعة وتصوير
+      '<svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm2 5h12v2H6v-2zm3 5h6v2H9v-2z"/></svg>',
+      // زيارات أطباء
+      '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"/></svg>',
+      // إسعاف وطوارئ
+      '<svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM11 15v-2H9v-2h2V9h2v2h2v2h-2v2h-2z"/></svg>'
+    ];
+
+    function enhanceOrbitCards() {
+      const items = document.querySelectorAll(".cc-orbit-item");
+      if (!items.length) return;
+
+      items.forEach((card, index) => {
+        card.setAttribute("data-theme", String(index % 6));
+
+        if (card.dataset.ccEnhanced === "1") return;
+        card.dataset.ccEnhanced = "1";
+
+        const badge = document.createElement("div");
+        badge.className = "cc-orbit-icon-badge";
+        badge.innerHTML = icons[index % icons.length];
+
+        const frame = document.createElement("div");
+        frame.className = "cc-orbit-frame";
+
+        while (card.firstChild) {
+          frame.appendChild(card.firstChild);
+        }
+
+        card.appendChild(badge);
+        card.appendChild(frame);
+      });
+    }
+
+    enhanceOrbitCards();
+    setTimeout(enhanceOrbitCards, 500);
+  })();
+</script>
+<!-- [Cura Care] نهاية كود JS - إضافة رمز ولون متناسق وتصغير فريم الكلام في البكرة -->
+  
   
 </body>
 </html>
