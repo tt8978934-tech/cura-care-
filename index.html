@@ -1698,55 +1698,62 @@
         transform: none !important;
       }
     }
-  
-    
+
+
 
     /* ==========================================================================
-       [Cura Care] شريط الخدمات الدائري غير المنتهي (مضغوط + متجاوب للموبايل)
+       [Cura Care] شريط الخدمات الدائري غير المنتهي (فوق خدماتنا الأساسية - بدون تقطيع)
        ========================================================================== */
     .cc-services-ticker {
       position: relative;
-      z-index: 25;
       width: 100%;
-      background: linear-gradient(180deg, rgba(11, 25, 44, 0.72) 0%, rgba(15, 44, 89, 0.42) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 0;
+      background: linear-gradient(180deg, #eef6fc 0%, #f6f9fc 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 26px;
       overflow: hidden;
-      direction: rtl;
-      margin-bottom: -116px;
+      direction: ltr;
     }
 
     .cc-ticker-row {
       position: relative;
       width: 100%;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
     }
 
     .cc-ticker-row + .cc-ticker-row {
-      margin-top: 5px;
+      margin-top: 8px;
     }
 
     .cc-ticker-track {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: stretch;
+      gap: 0;
       width: max-content;
       will-change: transform;
+    }
+
+    .cc-ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 10px;
+      flex-shrink: 0;
+      direction: rtl;
     }
 
     .cc-ticker-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 11px 4px 5px;
+      gap: 8px;
+      padding: 6px 14px 6px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 4px 12px rgba(9, 29, 54, 0.18);
+      background: #ffffff;
+      border: 1px solid rgba(15, 44, 89, 0.14);
+      box-shadow: 0 4px 12px rgba(15, 44, 89, 0.06);
       text-decoration: none;
       color: var(--navy);
       white-space: nowrap;
@@ -1757,12 +1764,12 @@
     .cc-ticker-chip:hover {
       border-color: var(--teal);
       transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(20, 184, 166, 0.14);
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.16);
     }
 
     .cc-ticker-chip img {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
@@ -1770,66 +1777,47 @@
     }
 
     .cc-ticker-chip strong {
-      font-size: 12.2px;
+      font-size: 12.6px;
       font-weight: 800;
       color: var(--navy);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .cc-ticker-chip span {
-      font-size: 10.5px;
+      font-size: 10.8px;
       color: var(--muted);
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.15;
     }
-
-    /* تداخل أنيق بين الشريط والفيديو في الهيرو بأقل مساحة بيضاء ممكنة */
-    .cc-glass-hero { margin-top: 0; padding-top: 0; }
 
     @media (max-width: 900px) {
       .cc-services-ticker {
-        padding: 5px 0;
+        padding: 9px 0;
+        margin-bottom: 18px;
       }
       .cc-ticker-row + .cc-ticker-row {
-        margin-top: 4px;
+        margin-top: 6px;
+      }
+      .cc-ticker-group {
+        gap: 8px;
+        padding-right: 8px;
       }
       .cc-ticker-chip {
-        padding: 3px 9px 3px 4px;
+        padding: 5px 11px 5px 6px;
         gap: 6px;
       }
       .cc-ticker-chip img {
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
       }
       .cc-ticker-chip strong {
-        font-size: 11.2px;
+        font-size: 11.6px;
       }
       .cc-ticker-chip span {
         display: none;
       }
-      .cc-glass-hero {
-        margin-top: -6px;
-        padding-top: 6px;
-      }
     }
 
-
-    @media (max-width: 900px) {
-      .cc-services-ticker {
-        margin-bottom: -86px;
-        padding: 5px 0;
-      }
-      .cc-glass-hero {
-        margin-top: 0;
-        padding-top: 0;
-      }
-      .cc-glass-hero-bg {
-        width: 100%;
-        border-radius: 0;
-      }
-    }
-
-    
   </style>
 </head>
 <body id="top">
@@ -1858,39 +1846,6 @@
       </nav>
     </div>
   </header>
-
-  <!-- [Cura Care] شريط الخدمات الدائري غير المنتهي (صفان متعاكسان بجميع خدمات الموقع) -->
-  <div class="cc-services-ticker" id="ccServicesTicker" dir="rtl" aria-label="جميع خدمات كيورا كير">
-    <div class="cc-ticker-row" data-direction="left" data-speed="46">
-      <div class="cc-ticker-track">
-        <a href="#services" class="cc-ticker-chip"><img src="photo_6_2026-12-11_12-05-44.jpg" alt="" loading="lazy"><strong>التمريض المنزلي</strong><span>حقن ومحاليل وجروح</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="photo_4_2026-12-11_12-05-44.jpg" alt="" loading="lazy"><strong>زيارات الأطباء</strong><span>كافة التخصصات</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="lazy"><strong>الأجهزة الطبية</strong><span>54 جهازاً ومستلزماً</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="image_74d245.jpg.jpg" alt="" loading="lazy"><strong>الأشعة المنزلية</strong><span>سونار • X-ray • إيكو • دوبلير</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="image_7536aa.jpg.jpg" alt="" loading="lazy"><strong>سحب التحاليل</strong><span>CBC • CRP • سكر • كبد وكلى</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_22-50-59.jpg" alt="" loading="lazy"><strong>سيارة الإسعاف</strong><span>نقل طبي مجهز 24/7</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-46.jpg" alt="" loading="lazy"><strong>رعاية كبار السن</strong><span>مرافقة وأمان يومي</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-41.jpg" alt="" loading="lazy"><strong>الدعم النفسي</strong><span>إرشاد وتوعية أسرية</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-50.jpg" alt="" loading="lazy"><strong>العلاج الطبيعي</strong><span>تأهيل حركي وعصبي</span></a>
-        <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-50.jpg" alt="" loading="lazy"><strong>التغذية العلاجية</strong><span>أنظمة صحية متخصصة</span></a>
-      </div>
-    </div>
-
-    <div class="cc-ticker-row" data-direction="right" data-speed="52">
-      <div class="cc-ticker-track">
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="lazy"><strong>مكثفات الأكسجين</strong><span>5 لتر • 10 لتر • محمول</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="lazy"><strong>أسرة ومراتب طبية</strong><span>كهربائي • هوائية ضد القرح</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="lazy"><strong>أجهزة التنفس</strong><span>CPAP • BiPAP • Ventilator</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_6_2026-12-11_12-05-44.jpg" alt="" loading="lazy"><strong>تمريض مقيم</strong><span>ممرض • ممرضة • مساعد</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_4_2026-12-11_12-05-44.jpg" alt="" loading="lazy"><strong>طب المسنين والقلب</strong><span>مخ وأعصاب • عظام • صدر</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="image_7536aa.jpg.jpg" alt="" loading="lazy"><strong>الغدة والفيتامينات</strong><span>TSH • فيتامين د • سيولة</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="image_74d245.jpg.jpg" alt="" loading="lazy"><strong>رسم قلب ECG</strong><span>تقارير معتمدة وسريعة</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_22-50-59.jpg" alt="" loading="lazy"><strong>نقل بين المحافظات</strong><span>طواقم إسعاف متخصصة</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-46.jpg" alt="" loading="lazy"><strong>رعاية الزهايمر</strong><span>متابعة أدوية وتقارير</span></a>
-        <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-41.jpg" alt="" loading="lazy"><strong>جلسات أونلاين</strong><span>أو منزلية بسرية تامة</span></a>
-      </div>
-    </div>
-  </div>
 
   <!-- [Cura Care] قسم الهيرو الرئيسي -->
   <section class="cc-glass-hero" id="hero">
@@ -1960,6 +1915,43 @@
   <!-- [Cura Care] قسم الخدمات الأساسية -->
   <section id="services">
     <div class="container">
+      <!-- [Cura Care] شريط الخدمات الدائري غير المنتهي (فوق خدماتنا الأساسية) -->
+      <div class="cc-services-ticker" id="ccServicesTicker" aria-label="جميع خدمات كيورا كير">
+        <div class="cc-ticker-row" data-direction="left" data-speed="52">
+          <div class="cc-ticker-track">
+            <div class="cc-ticker-group">
+              <a href="#services" class="cc-ticker-chip"><img src="photo_6_2026-12-11_12-05-44.jpg" alt="" loading="eager"><strong>التمريض المنزلي</strong><span>حقن ومحاليل وجروح</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="photo_4_2026-12-11_12-05-44.jpg" alt="" loading="eager"><strong>زيارات الأطباء</strong><span>كافة التخصصات</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="eager"><strong>الأجهزة الطبية</strong><span>54 جهازاً ومستلزماً</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="image_74d245.jpg.jpg" alt="" loading="eager"><strong>الأشعة المنزلية</strong><span>سونار • X-ray • إيكو • دوبلير</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="image_7536aa.jpg.jpg" alt="" loading="eager"><strong>سحب التحاليل</strong><span>CBC • CRP • سكر • كبد وكلى</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_22-50-59.jpg" alt="" loading="eager"><strong>سيارة الإسعاف</strong><span>نقل طبي مجهز 24/7</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-46.jpg" alt="" loading="eager"><strong>رعاية كبار السن</strong><span>مرافقة وأمان يومي</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-41.jpg" alt="" loading="eager"><strong>الدعم النفسي</strong><span>إرشاد وتوعية أسرية</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-50.jpg" alt="" loading="eager"><strong>العلاج الطبيعي</strong><span>تأهيل حركي وعصبي</span></a>
+              <a href="#services" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-50.jpg" alt="" loading="eager"><strong>التغذية العلاجية</strong><span>أنظمة صحية متخصصة</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cc-ticker-row" data-direction="right" data-speed="56">
+          <div class="cc-ticker-track">
+            <div class="cc-ticker-group">
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="eager"><strong>مكثفات الأكسجين</strong><span>5 لتر • 10 لتر • محمول</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="eager"><strong>أسرة ومراتب طبية</strong><span>كهربائي • هوائية ضد القرح</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_21-34-39.jpg" alt="" loading="eager"><strong>أجهزة التنفس</strong><span>CPAP • BiPAP • Ventilator</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_6_2026-12-11_12-05-44.jpg" alt="" loading="eager"><strong>تمريض مقيم</strong><span>ممرض • ممرضة • مساعد</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_4_2026-12-11_12-05-44.jpg" alt="" loading="eager"><strong>طب المسنين والقلب</strong><span>مخ وأعصاب • عظام • صدر</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="image_7536aa.jpg.jpg" alt="" loading="eager"><strong>الغدة والفيتامينات</strong><span>TSH • فيتامين د • سيولة</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="image_74d245.jpg.jpg" alt="" loading="eager"><strong>رسم قلب ECG</strong><span>تقارير معتمدة وسريعة</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_22-50-59.jpg" alt="" loading="eager"><strong>نقل بين المحافظات</strong><span>طواقم إسعاف متخصصة</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-46.jpg" alt="" loading="eager"><strong>رعاية الزهايمر</strong><span>متابعة أدوية وتقارير</span></a>
+              <a href="#ecosystem" class="cc-ticker-chip"><img src="photo_2026-12-15_23-04-41.jpg" alt="" loading="eager"><strong>جلسات أونلاين</strong><span>أو منزلية بسرية تامة</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="section-header reveal">
         <h2>خدماتنا الأساسية</h2>
         <p>نقدم رعاية طبية وتمريضية وتأهيلية متكاملة داخل المنزل وفق طبيعة كل حالة ومتطلبات الأسرة على مدار الساعة.</p>
@@ -2906,53 +2898,57 @@
         }, { passive: true });
       }
 
-      /* 8. شريط الخدمات الدائري غير المنتهي (دائرة مغلقة بدون نهاية أو قفزات) */
+
+      /* 8. شريط الخدمات الدائري غير المنتهي (مجموعتان متطابقتان + قياس دقيق بدون أي فراغ أو تقطيع) */
       const tickerRows = document.querySelectorAll('#ccServicesTicker .cc-ticker-row');
       const tickerStates = [];
 
       tickerRows.forEach(function (row) {
         const track = row.querySelector('.cc-ticker-track');
-        if (!track) return;
+        const firstGroup = track ? track.querySelector('.cc-ticker-group') : null;
+        if (!track || !firstGroup) return;
 
-        // ننسخ العناصر مرتين (مجموع 3 نسخ) لضمان عدم ظهور أي فراغ أو نهاية في أي عرض شاشة أو اتجاه RTL
-        const baseHTML = track.innerHTML;
-        track.innerHTML = baseHTML + baseHTML + baseHTML;
-
-        const allChips = Array.from(track.querySelectorAll('a'));
-        const unitCount = allChips.length / 3;
-        allChips.forEach(function (el, idx) {
-          if (idx >= unitCount) el.setAttribute('aria-hidden', 'true');
-        });
+        const cloneGroup = firstGroup.cloneNode(true);
+        cloneGroup.setAttribute('aria-hidden', 'true');
+        track.appendChild(cloneGroup);
 
         const dir = row.dataset.direction === 'right' ? 1 : -1;
-        const speed = Number(row.dataset.speed) || 48;
+        const speed = Number(row.dataset.speed) || 52;
 
         const st = {
           row: row,
           track: track,
+          group: firstGroup,
           dir: dir,
           baseSpeed: speed,
           currentSpeed: speed,
           targetSpeed: speed,
-          unitWidth: 0,
-          offset: 0
+          groupWidth: 0,
+          pos: 0
         };
 
-        function measure() {
-          const totalW = track.scrollWidth;
-          if (totalW > 0) {
-            st.unitWidth = totalW / 3;
-            if (st.offset === 0 && st.dir === 1) {
-              st.offset = st.unitWidth;
-            }
+        function ensureCoverage() {
+          const singleW = firstGroup.getBoundingClientRect().width;
+          if (singleW <= 0) return;
+          const neededGroups = Math.max(2, Math.ceil((row.clientWidth * 2.5) / singleW) + 1);
+          while (track.children.length < neededGroups) {
+            const extra = firstGroup.cloneNode(true);
+            extra.setAttribute('aria-hidden', 'true');
+            track.appendChild(extra);
           }
+          st.groupWidth = singleW;
         }
 
-        measure();
-        window.addEventListener('load', measure, { once: true });
-        window.addEventListener('resize', measure, { passive: true });
+        ensureCoverage();
+        window.addEventListener('load', ensureCoverage, { once: true });
+        window.addEventListener('resize', ensureCoverage, { passive: true });
+        if ('ResizeObserver' in window) {
+          const ro = new ResizeObserver(ensureCoverage);
+          ro.observe(firstGroup);
+          ro.observe(row);
+        }
         track.querySelectorAll('img').forEach(function (img) {
-          img.addEventListener('load', measure, { once: true });
+          img.addEventListener('load', ensureCoverage, { once: true });
         });
 
         row.addEventListener('pointerenter', function () { st.targetSpeed = st.baseSpeed * 0.35; }, { passive: true });
@@ -2966,26 +2962,27 @@
       if (!reduceMotion && tickerStates.length > 0) {
         let lastTs = performance.now();
         function stepTicker(now) {
-          const dt = Math.min(0.05, (now - lastTs) / 1000);
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
           lastTs = now;
 
           tickerStates.forEach(function (st) {
-            if (st.unitWidth <= 0) return;
-            st.currentSpeed += (st.targetSpeed - st.currentSpeed) * Math.min(1, dt * 6);
+            const w = st.groupWidth;
+            if (w <= 0) return;
+            st.currentSpeed += (st.targetSpeed - st.currentSpeed) * Math.min(1, dt * 8);
 
             if (st.dir === -1) {
-              st.offset += st.currentSpeed * dt;
-              if (st.offset >= st.unitWidth * 2) {
-                st.offset -= st.unitWidth;
+              st.pos -= st.currentSpeed * dt;
+              if (st.pos <= -w) {
+                st.pos += w;
               }
             } else {
-              st.offset -= st.currentSpeed * dt;
-              if (st.offset <= 0) {
-                st.offset += st.unitWidth;
+              st.pos += st.currentSpeed * dt;
+              if (st.pos >= 0) {
+                st.pos -= w;
               }
             }
 
-            st.track.style.transform = 'translate3d(' + (-st.offset).toFixed(2) + 'px, 0, 0)';
+            st.track.style.transform = 'translate3d(' + st.pos.toFixed(2) + 'px, 0, 0)';
           });
 
           requestAnimationFrame(stepTicker);
