@@ -1854,6 +1854,212 @@
       }
     }
 
+  
+    /* ==========================================================================
+       [Cura Care] طبقة الشعار ثلاثي الأبعاد (3D Frameless Logo Layer) فوق الفيديو
+       ========================================================================== */
+    .cc-hero-logo-layer {
+      position: absolute;
+      left: clamp(20px, 5vw, 76px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: clamp(220px, 24vw, 330px);
+      aspect-ratio: 1 / 1.05;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      cursor: pointer;
+      perspective: 1100px;
+      --scroll-tilt: 0deg;
+      --scroll-lift: 0px;
+      --hover-rx: 0deg;
+      --hover-ry: 0deg;
+    }
+
+    .cc-logo-layer-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      transform-style: preserve-3d;
+      transform:
+        translate3d(0, var(--scroll-lift), 24px)
+        rotateX(calc(var(--scroll-tilt) + var(--hover-rx)))
+        rotateY(var(--hover-ry));
+      transition: transform 0.35s var(--ease-spring), filter 0.35s ease;
+      filter: drop-shadow(0 18px 26px rgba(11, 25, 44, 0.24))
+              drop-shadow(0 4px 10px rgba(40, 169, 224, 0.22));
+    }
+
+    .cc-hero-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      overflow: visible;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* دخان إيموشنال ناعم طالع من مدخنة البيت */
+    .cc-smoke-group { pointer-events: none; }
+    .cc-smoke-puff {
+      fill: rgba(255, 255, 255, 0.65);
+      filter: url(#ccSmokeBlur);
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      opacity: 0;
+    }
+    .cc-smoke-puff.p1 { animation: ccSmokeRise1 4.8s ease-out infinite; }
+    .cc-smoke-puff.p2 { animation: ccSmokeRise2 5.6s ease-out 1.4s infinite; }
+    .cc-smoke-puff.p3 { animation: ccSmokeRise3 6.2s ease-out 2.9s infinite; }
+
+    @keyframes ccSmokeRise1 {
+      0%   { opacity: 0; transform: translate(0, 8px) scale(0.45); }
+      20%  { opacity: 0.65; }
+      65%  { opacity: 0.32; transform: translate(-18px, -46px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-34px, -88px) scale(1.65); }
+    }
+    @keyframes ccSmokeRise2 {
+      0%   { opacity: 0; transform: translate(0, 6px) scale(0.4); }
+      25%  { opacity: 0.55; }
+      70%  { opacity: 0.25; transform: translate(12px, -54px) scale(1.25); }
+      100% { opacity: 0; transform: translate(-8px, -98px) scale(1.75); }
+    }
+    @keyframes ccSmokeRise3 {
+      0%   { opacity: 0; transform: translate(0, 4px) scale(0.35); }
+      22%  { opacity: 0.45; }
+      75%  { opacity: 0.18; transform: translate(-24px, -62px) scale(1.35); }
+      100% { opacity: 0; transform: translate(-45px, -108px) scale(1.85); }
+    }
+
+    /* حركة حرف الزائد (+) */
+    #layer-medical-plus {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ccPlusPulse 2.8s ease-in-out infinite;
+    }
+    .cc-hero-logo-layer:hover #layer-medical-plus {
+      animation: ccPlusSpinPulse 1.4s var(--ease-spring) infinite;
+    }
+    @keyframes ccPlusPulse {
+      0%, 100% { transform: scale(1) translate(0, 0); }
+      50%      { transform: scale(1.12) translate(2px, -3px); }
+    }
+    @keyframes ccPlusSpinPulse {
+      0%   { transform: scale(1.06) rotate(0deg); }
+      50%  { transform: scale(1.2) rotate(12deg); }
+      100% { transform: scale(1.06) rotate(0deg); }
+    }
+
+    /* كتابة كلمة Cura Care حرف حرف */
+    .cc-wordmark-text {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      fill: url(#ccNavyGrad);
+      stroke: #1b3c6b;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      animation: ccWordDraw 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+    .cc-wordmark-text .cc-word-light {
+      fill: url(#ccSkyGrad);
+      stroke: #2899c9;
+    }
+    @keyframes ccWordDraw {
+      0%   { stroke-dashoffset: 520; fill-opacity: 0.08; }
+      55%  { stroke-dashoffset: 90;  fill-opacity: 0.55; }
+      100% { stroke-dashoffset: 0;   fill-opacity: 1; }
+    }
+
+    /* فقاقيع الماء والدواوير حول البيت عند السكرول أو الماوس */
+    .cc-house-bubbles {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .cc-hero-logo-layer.is-bubbling .cc-house-bubbles,
+    .cc-hero-logo-layer:hover .cc-house-bubbles {
+      opacity: 1;
+    }
+    .cc-bubble {
+      fill: rgba(224, 247, 255, 0.42);
+      stroke: rgba(55, 168, 216, 0.85);
+      stroke-width: 2;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .cc-bubble.ring {
+      fill: none;
+      stroke-dasharray: 10 8;
+      stroke-width: 2.4;
+      animation: ccRingSpin 12s linear infinite;
+    }
+    .cc-bubble.b1 { animation: ccBubbleFloat1 3.4s ease-in-out infinite; }
+    .cc-bubble.b2 { animation: ccBubbleFloat2 4.1s ease-in-out 0.5s infinite; }
+    .cc-bubble.b3 { animation: ccBubbleFloat3 3.8s ease-in-out 1.1s infinite; }
+    .cc-bubble.b4 { animation: ccBubbleFloat1 4.5s ease-in-out 1.6s infinite; }
+    .cc-bubble.b5 { animation: ccBubbleFloat2 3.2s ease-in-out 0.8s infinite; }
+    .cc-bubble.b6 { animation: ccBubbleFloat3 4.2s ease-in-out 1.9s infinite; }
+
+    @keyframes ccRingSpin {
+      from { transform: rotate(0deg) scale(0.96); }
+      50%  { transform: rotate(180deg) scale(1.04); }
+      to   { transform: rotate(360deg) scale(0.96); }
+    }
+    @keyframes ccBubbleFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(0.85); opacity: 0.55; }
+      50%      { transform: translate(-8px, -16px) scale(1.18); opacity: 0.95; }
+    }
+    @keyframes ccBubbleFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(0.9); opacity: 0.5; }
+      50%      { transform: translate(10px, -18px) scale(1.22); opacity: 0.9; }
+    }
+    @keyframes ccBubbleFloat3 {
+      0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.45; }
+      50%      { transform: translate(0px, -22px) scale(1.15); opacity: 0.88; }
+    }
+
+    .cc-logo-vector-layers #layer-house-outline { transform: translateZ(14px); }
+    .cc-logo-vector-layers #layer-sky-arc { transform: translateZ(22px); }
+    .cc-logo-vector-layers #layer-runner-body,
+    .cc-logo-vector-layers #layer-runner-leg { transform: translateZ(30px); }
+    .cc-logo-vector-layers #layer-runner-head { transform: translateZ(36px); }
+
+    @media (max-width: 1120px) {
+      .cc-hero-logo-layer {
+        left: 16px;
+        width: clamp(165px, 20vw, 230px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .cc-hero-logo-layer {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        order: 0;
+        width: 168px;
+        height: 176px;
+        margin: 0 auto 2px;
+      }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -1895,6 +2101,127 @@
       preload="metadata"
       aria-hidden="true"
     ></video>
+
+        <div class="cc-hero-logo-layer" id="ccHeroLogoLayer" aria-label="شعار Cura Care ثلاثي الأبعاد">
+      <div class="cc-logo-layer-card" id="ccLogo3DCard">
+        <svg class="cc-logo-vector-layers cc-hero-logo-img" viewBox="0 0 600 560" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار Cura Care ثلاثي الأبعاد">
+          <defs>
+            <linearGradient id="ccNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#224f8c"/>
+              <stop offset="100%" stop-color="#0f284d"/>
+            </linearGradient>
+            <linearGradient id="ccSkyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#53c4f2"/>
+              <stop offset="100%" stop-color="#1f92c4"/>
+            </linearGradient>
+            <filter id="ccSmokeBlur" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+            <filter id="ccLayerShadow" x="-15%" y="-15%" width="135%" height="135%">
+              <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#09192e" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+
+          <g class="cc-smoke-group" aria-hidden="true">
+            <circle class="cc-smoke-puff p1" cx="416" cy="112" r="22"/>
+            <circle class="cc-smoke-puff p2" cx="424" cy="96" r="28"/>
+            <circle class="cc-smoke-puff p3" cx="408" cy="82" r="24"/>
+          </g>
+
+          <g class="cc-house-bubbles" aria-hidden="true">
+            <circle class="cc-bubble ring" cx="300" cy="225" r="175"/>
+            <circle class="cc-bubble b1" cx="122" cy="182" r="13"/>
+            <circle class="cc-bubble b2" cx="478" cy="176" r="15"/>
+            <circle class="cc-bubble b3" cx="164" cy="116" r="9"/>
+            <circle class="cc-bubble b4" cx="456" cy="118" r="10"/>
+            <circle class="cc-bubble b5" cx="235" cy="88" r="7.5"/>
+            <circle class="cc-bubble b6" cx="352" cy="94" r="8.5"/>
+          </g>
+
+          <g id="layer-house-outline">
+            <path d="M 105 268
+                     L 292 118
+                     Q 300 112 308 118
+                     L 396 188
+                     L 396 144
+                     L 436 144
+                     L 436 220
+                     L 495 268
+                     Q 501 273 495 278
+                     Q 489 282 483 277
+                     L 422 228
+                     L 422 158
+                     L 410 158
+                     L 410 202
+                     L 300 133
+                     L 117 277
+                     Q 111 282 105 278
+                     Q 99 273 105 268 Z" fill="url(#ccNavyGrad)"/>
+          </g>
+
+          <g id="layer-sky-arc" filter="url(#ccLayerShadow)">
+            <path d="M 152 325
+                     C 146 250 206 188 286 184
+                     C 326 182 362 194 388 214
+                     C 350 200 306 198 264 212
+                     C 202 232 162 280 152 325 Z" fill="url(#ccSkyGrad)"/>
+          </g>
+
+          <g id="layer-runner-body" filter="url(#ccLayerShadow)">
+            <path d="M 396 276
+                     C 378 318 338 336 294 318
+                     C 274 310 260 300 246 296
+                     C 226 290 206 302 196 318
+                     C 220 294 252 282 280 296
+                     C 290 301 296 308 300 315
+                     C 272 344 242 368 212 390
+                     L 236 414
+                     C 266 386 294 360 322 336
+                     C 348 342 376 328 396 276 Z" fill="url(#ccNavyGrad)"/>
+            <path d="M 344 212
+                     C 268 206 194 252 182 328
+                     C 175 372 195 406 216 426
+                     L 234 405
+                     C 214 388 204 362 208 332
+                     C 218 268 278 226 344 212 Z" fill="url(#ccNavyGrad)"/>
+          </g>
+
+          <g id="layer-runner-head" filter="url(#ccLayerShadow)">
+            <circle cx="352" cy="256" r="24" fill="url(#ccSkyGrad)"/>
+          </g>
+
+          <g id="layer-runner-leg" filter="url(#ccLayerShadow)">
+            <path d="M 306 342
+                     C 326 358 336 378 325 398
+                     C 314 418 290 428 286 446
+                     C 280 426 292 406 304 390
+                     C 313 377 308 360 295 349 Z" fill="url(#ccSkyGrad)"/>
+          </g>
+
+          <g id="layer-medical-plus" filter="url(#ccLayerShadow)">
+            <path d="M 396 234
+                     H 414
+                     V 252
+                     H 432
+                     V 270
+                     H 414
+                     V 288
+                     H 396
+                     V 270
+                     H 378
+                     V 252
+                     H 396 Z" fill="url(#ccSkyGrad)"/>
+          </g>
+
+          <g id="layer-brand-text">
+            <text x="300" y="518" text-anchor="middle" letter-spacing="-0.5" class="cc-wordmark-text">
+              Cura <tspan class="cc-word-light">Care</tspan>
+            </text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    </div>
 
     <div class="cc-glass-hero-container">
       <div class="cc-glass-card" id="heroGlassCard">
@@ -1948,7 +2275,6 @@
     </div>
   </div>
 
-  
   <!-- [Cura Care] قسم الخدمات الأساسية -->
   <section id="services">
     <div class="container">
@@ -2166,7 +2492,7 @@
             <li><span class="cc-srv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16"/><path d="M8 8c-2.5 0-4 2-4 5.5S5.5 19 8 19"/><path d="M16 8c2.5 0 4 2 4 5.5S18.5 19 16 19"/></svg></span><span>تجهيز أكسجين، شفط، ومحاليل طبية</span></li>
             <li><span class="cc-srv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><span>مرافقة طبية وتمريضية متخصصة أثناء الرحلة</span></li>
             <li><span class="cc-srv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>نقل بين المحافظات والمراكز التشخيصية</span></li>
-            <li><span class="cc-srv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>استجابة سريعة وجاهزية 24 ساعة </span></li>
+            <li><span class="cc-srv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>استجابة سريعة وجاهزية 24/7</span></li>
             <li><span class="cc-srv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span><span>تعقيم كامل وتجهيز وقائي لكل حالة</span></li>
           </ul>
         </div>
@@ -2495,7 +2821,7 @@
           <p>فريق من الأطباء والتمريض المؤهل والمسجل بوزارة الصحة المصرية، مع اختيار الكادر الأنسب لكل حالة وتطبيق بروتوكولات تعقيم صارمة.</p>
         </div>
         <div class="card reveal">
-          <h3>استجابة سريعة وتغطية 24 ساعة</h3>
+          <h3>استجابة سريعة وتغطية 24/7</h3>
           <p>خط ساخن ومتابعة مستمرة على مدار الساعة للحالات الطارئة والزيارات المجدولة، لتقليل زمن الانتظار وطمأنة الأسرة.</p>
         </div>
         <div class="card reveal">
@@ -3025,6 +3351,58 @@
           requestAnimationFrame(stepTicker);
         }
         requestAnimationFrame(stepTicker);
+      }
+
+      /* 9. تفاعل الشعار ثلاثي الأبعاد (3D Tilt + فقاقيع الماء عند السكرول والماوس) */
+      const logoLayer = document.getElementById('ccHeroLogoLayer');
+      const logoCard = document.getElementById('ccLogo3DCard');
+      if (logoLayer && logoCard && !reduceMotion) {
+        let bubbleTimer = null;
+
+        function triggerScrollBubbles() {
+          logoLayer.classList.add('is-bubbling');
+          clearTimeout(bubbleTimer);
+          bubbleTimer = setTimeout(function () {
+            logoLayer.classList.remove('is-bubbling');
+          }, 1700);
+        }
+
+        function updateScrollTilt() {
+          const rect = logoLayer.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          const progress = Math.min(1, Math.max(-1, (vh * 0.5 - (rect.top + rect.height * 0.5)) / vh));
+          const tilt = (progress * 11).toFixed(2);
+          const lift = (progress * -14).toFixed(2);
+          logoLayer.style.setProperty('--scroll-tilt', tilt + 'deg');
+          logoLayer.style.setProperty('--scroll-lift', lift + 'px');
+        }
+
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', function () {
+          updateScrollTilt();
+          if (Math.abs(window.scrollY - lastScrollY) > 12) {
+            triggerScrollBubbles();
+            lastScrollY = window.scrollY;
+          }
+        }, { passive: true });
+        updateScrollTilt();
+
+        logoLayer.addEventListener('pointermove', function (e) {
+          const rect = logoLayer.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          logoLayer.style.setProperty('--hover-ry', (nx * 16).toFixed(2) + 'deg');
+          logoLayer.style.setProperty('--hover-rx', (-ny * 14).toFixed(2) + 'deg');
+          logoLayer.classList.add('is-bubbling');
+        }, { passive: true });
+
+        logoLayer.addEventListener('pointerleave', function () {
+          logoLayer.style.setProperty('--hover-ry', '0deg');
+          logoLayer.style.setProperty('--hover-rx', '0deg');
+          bubbleTimer = setTimeout(function () {
+            logoLayer.classList.remove('is-bubbling');
+          }, 600);
+        });
       }
     })();
   </script>
